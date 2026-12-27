@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="it">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,62 +8,80 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/levels.css">
     <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/game.css">
+    <link rel="stylesheet" href="css/flexbox.css">
   </head>
   <body>
     <!-- Cada control de avance selecciona un capítulo del mismo grupo de radios.
          El formulario también agrupa los minijuegos para reiniciar todo a la vez. -->
-    <form class="game" autocomplete="off">
+    <form class="game" autocomplete="off" data-scene="home">
       <header class="masthead">
-        <div class="wordmark"><i aria-hidden="true"></i><strong>NO PULSES<br>EL BOTÓN</strong></div>
+        <button type="button" class="wordmark" data-nav="home" aria-label="Inicio" data-i18n-aria="ui.home"><i aria-hidden="true"></i><strong data-i18n="ui.wordmark">NO PULSES<br>EL BOTÓN</strong></button>
         <div class="masthead-tools">
-          <div class="level-counter" role="status" aria-label="Progreso del juego">
-            <span data-step="home">Inicio</span>
-            <span data-step="01">NIVEL <b>01 / 10</b></span>
-            <span data-step="02">NIVEL <b>02 / 10</b></span>
-            <span data-step="03">NIVEL <b>03 / 10</b></span>
-            <span data-step="04">NIVEL <b>04 / 10</b></span>
-            <span data-step="05">NIVEL <b>05 / 10</b></span>
-            <span data-step="06">NIVEL <b>06 / 10</b></span>
-            <span data-step="07">NIVEL <b>07 / 10</b></span>
-            <span data-step="08">NIVEL <b>08 / 10</b></span>
-            <span data-step="09">NIVEL <b>09 / 10</b></span>
-            <span data-step="10">NIVEL <b>10 / 10</b></span>
-            <span data-step="out"><b>10 / 10</b> · COMPLETO</span>
-          </div>
-          <button class="reset" type="reset" aria-label="Reiniciar la experiencia" title="Reiniciar"><span aria-hidden="true">↺</span><span>Reiniciar</span></button>
+          <span class="level-counter" role="status" id="level-counter"></span>
+          <span class="coin-pill" title="Monedas" data-i18n-title="ui.coins"><i aria-hidden="true"></i><b id="coin-count">0</b><span class="sr-only" data-i18n="ui.coins">Monedas</span></span>
+          <button type="button" class="tool" data-nav="map" aria-label="Mapa" data-i18n-aria="ui.map"><span aria-hidden="true">⌖</span><span data-i18n="ui.map">Mapa</span></button>
+          <button type="button" class="tool" data-nav="shop" aria-label="Tienda" data-i18n-aria="ui.shop"><span aria-hidden="true">✦</span><span data-i18n="ui.shop">Tienda</span></button>
+          <label class="lang-picker"><span class="sr-only" data-i18n="ui.language">Idioma</span>
+            <select id="lang-select">
+              <option value="it">IT</option>
+              <option value="en">EN</option>
+              <option value="es">ES</option>
+            </select>
+          </label>
         </div>
       </header>
 
       <main>
-        <section class="scene temptation quiet" data-level="home" aria-label="Inicio">
+        <!-- Mapa de capítulos -->
+        <section class="scene map-scene" data-level="map" aria-label="Mapa" data-i18n-aria="ui.map">
           <header class="scene-copy">
-            <p class="eyebrow">Protocolo de seguridad</p>
-            <h1>NO PULSES<br>EL BOTÓN<span>.</span></h1>
-            <p class="lead">Solo hay una regla. No pulses el botón rojo.</p>
+            <p class="eyebrow" data-i18n="map.eyebrow">Mapa de la página</p>
+            <h1 data-i18n="map.title">Elige una sala.</h1>
+            <p class="lead" data-i18n="map.lead">Completa los cinco niveles de un capítulo para desbloquear el siguiente y ganar una recompensa.</p>
+          </header>
+          <div class="chapter-list" id="chapter-list"></div>
+        </section>
+
+        <!-- Tienda de aspectos -->
+        <section class="scene shop-scene" data-level="shop" aria-label="Tienda" data-i18n-aria="ui.shop">
+          <header class="scene-copy">
+            <p class="eyebrow" data-i18n="shop.eyebrow">Taller del botón</p>
+            <h1 data-i18n="shop.title">Viste al botón.</h1>
+            <p class="lead" data-i18n="shop.lead">Gasta tus monedas en aspectos nuevos. Algunos solo se consiguen completando capítulos.</p>
+          </header>
+          <div class="skin-grid" id="skin-grid"></div>
+        </section>
+
+        <section class="scene temptation quiet" data-level="home" aria-label="Inicio" data-i18n-aria="home.aria">
+          <header class="scene-copy">
+            <p class="eyebrow" data-i18n="home.eyebrow">Protocolo de seguridad</p>
+            <h1 data-i18n="home.title">NO PULSES<br>EL BOTÓN<span>.</span></h1>
+            <p class="lead" data-i18n="home.lead">Solo hay una regla. No pulses el botón rojo.</p>
           </header>
           <div class="product-stage">
             <div class="orbit" aria-hidden="true"></div>
-            <span class="stage-note note-left" aria-hidden="true"><b></b> OBJETO<br> DE ALTO RIESGO</span>
+            <span class="stage-note note-left" aria-hidden="true" data-i18n="home.note"><b></b> OBJETO<br> DE ALTO RIESGO</span>
             <label class="control big-button">
-              <input type="radio" class="advance" name="capitulo" value="01">
-              <span class="sr-only">Pulsar el botón rojo</span>
+              <input type="radio" class="advance" name="capitulo" value="start">
+              <span class="sr-only" data-i18n="home.sr">Pulsar el botón rojo</span>
               <span class="button-model" aria-hidden="true"><i class="plinth"></i><i class="barrel"></i><i class="cap"></i></span>
             </label>
-            <span class="stage-note note-right" aria-hidden="true"><b></b> EVITA<br> EL CONTACTO</span>
+            <span class="stage-note note-right" aria-hidden="true" data-i18n="home.note2"><b></b> EVITA<br> EL CONTACTO</span>
           </div>
         </section>
 
         <!-- Nivel 1 · La etiqueta perdida -->
-        <section class="scene disappointment" data-level="01" aria-label="Nivel 1 · La etiqueta perdida">
+        <section class="scene disappointment" data-level="01" aria-label="Nivel 1 · La etiqueta perdida" data-i18n-aria="01.aria">
           <header class="scene-copy">
-            <p class="eyebrow">Bloqueo activado</p>
-            <h1>No debiste pulsarlo.</h1>
-            <p class="lead">Has quedado dentro de la página. Resuelve diez pruebas de HTML y CSS para recuperar la salida.</p>
+            <p class="eyebrow" data-i18n="01.eyebrow">Bloqueo activado</p>
+            <h1 data-i18n="01.title">No debiste pulsarlo.</h1>
+            <p class="lead" data-i18n="01.lead">Has quedado dentro de la página. Resuelve diez pruebas de HTML y CSS para recuperar la salida.</p>
           </header>
           <div class="challenge-set">
             <div class="challenge exercise-panel">
               <fieldset>
-                <legend>¿Qué etiqueta marca el título principal de una página?</legend>
+                <legend data-i18n="01.q1">¿Qué etiqueta marca el título principal de una página?</legend>
                 <div class="challenge-options">
                   <label class="control choice"><input type="radio" name="etiqueta" id="tag-p"><span><code>&lt;p&gt;</code></span></label>
                   <label class="control choice"><input type="radio" name="etiqueta" id="tag-h1"><span><code>&lt;h1&gt;</code></span></label>
@@ -71,37 +89,37 @@
                 </div>
               </fieldset>
               <div class="challenge-feedback" role="status">
-                <p class="ready">Elige una etiqueta para empezar.</p>
-                <p class="retry">Busca la etiqueta reservada para el encabezado de mayor nivel.</p>
-                <p class="solved">Exacto. La etiqueta <code>&lt;h1&gt;</code> identifica el título principal. <span class="exit-instruction">Pulsa el botón rojo para pasar a la siguiente sala.</span></p>
+                <p class="ready" data-i18n="01.ready">Elige una etiqueta para empezar.</p>
+                <p class="retry" data-i18n="01.retry">Busca la etiqueta reservada para el encabezado de mayor nivel.</p>
+                <p class="solved"><span data-i18n="01.solved">Exacto. La etiqueta <code>&lt;h1&gt;</code> identifica el título principal.</span> <span class="exit-instruction" data-i18n="ui.exitNext">Pulsa el botón rojo para completar el nivel.</span></p>
               </div>
             </div>
             <div class="product-stage">
               <div class="surprise" aria-hidden="true"><i></i><i></i><i></i></div>
               <label class="control big-button exit-button">
                 <input type="radio" class="advance" name="capitulo" value="02">
-                <span class="sr-only">Pulsa el botón rojo para avanzar</span>
+                <span class="sr-only" data-i18n="ui.pressExit">Pulsa el botón rojo para completar el nivel</span>
                 <span class="button-model" aria-hidden="true"><i class="plinth"></i><i class="barrel"></i><i class="cap"></i></span>
-                <span class="exit-status exit-locked">Bloqueado</span>
-                <span class="exit-status exit-open" aria-hidden="true">Disponible</span>
+                <span class="exit-status exit-locked" data-i18n="ui.locked">Bloqueado</span>
+                <span class="exit-status exit-open" aria-hidden="true" data-i18n="ui.open">Disponible</span>
               </label>
             </div>
           </div>
         </section>
 
         <!-- Nivel 2 · El selector de clase -->
-        <section class="scene alive" data-level="02" aria-label="Nivel 2 · El selector de clase">
+        <section class="scene alive" data-level="02" aria-label="Nivel 2 · El selector de clase" data-i18n-aria="02.aria">
           <div class="comic-frame">
             <div class="comic-copy">
               <header class="scene-copy">
-                <p class="eyebrow">Viñeta rebelde</p>
-                <h1>Dame una clase.</h1>
-                <p class="lead">El botón se ha colado en el HTML. Elige el selector que le aplica el estilo por su clase.</p>
+                <p class="eyebrow" data-i18n="02.eyebrow">Viñeta rebelde</p>
+                <h1 data-i18n="02.title">Dame una clase.</h1>
+                <p class="lead" data-i18n="02.lead">El botón se ha colado en el HTML. Elige el selector que le aplica el estilo por su clase.</p>
               </header>
               <div class="challenge exercise-panel">
                 <pre class="code-example"><code>&lt;button class=&quot;roja&quot;&gt;Pulsa&lt;/button&gt;</code></pre>
                 <fieldset>
-                  <legend>¿Cómo seleccionas la clase roja?</legend>
+                  <legend data-i18n="02.q1">¿Cómo seleccionas la clase roja?</legend>
                   <div class="challenge-options">
                     <label class="control choice"><input type="radio" name="selector" id="selector-id"><span><code>#roja</code></span></label>
                     <label class="control choice"><input type="radio" name="selector" id="selector-dot"><span><code>.roja</code></span></label>
@@ -109,38 +127,38 @@
                   </div>
                 </fieldset>
                 <div class="challenge-feedback" role="status">
-                  <p class="retry">Fíjate en el atributo class. Un ID y una etiqueta llevan otros selectores.</p>
-                  <p class="solved">El punto selecciona una clase. Ya puedes pasar. <span class="exit-instruction">Pulsa el botón rojo para pasar a la siguiente sala.</span></p>
+                  <p class="retry" data-i18n="02.retry">Fíjate en el atributo class. Un ID y una etiqueta llevan otros selectores.</p>
+                  <p class="solved"><span data-i18n="02.solved">El punto selecciona una clase. Ya puedes pasar.</span> <span class="exit-instruction" data-i18n="ui.exitNext">Pulsa el botón rojo para completar el nivel.</span></p>
                 </div>
               </div>
             </div>
             <div class="comic-object">
-              <p class="speech">¡Ese es mi nombre artístico!</p>
+              <p class="speech" data-i18n="02.speech">¡Ese es mi nombre artístico!</p>
               <label class="control big-button exit-button">
                 <input type="radio" class="advance" name="capitulo" value="03">
-                <span class="sr-only">Pulsa el botón rojo para avanzar</span>
+                <span class="sr-only" data-i18n="ui.pressExit">Pulsa el botón rojo para completar el nivel</span>
                 <span class="button-model" aria-hidden="true"><i class="plinth"></i><i class="barrel"></i><i class="cap"><i class="face"><b></b><b></b><em></em></i></i></span>
-                <span class="exit-status exit-locked">Bloqueado</span>
-                <span class="exit-status exit-open" aria-hidden="true">Disponible</span>
+                <span class="exit-status exit-locked" data-i18n="ui.locked">Bloqueado</span>
+                <span class="exit-status exit-open" aria-hidden="true" data-i18n="ui.open">Disponible</span>
               </label>
             </div>
           </div>
         </section>
 
         <!-- Nivel 3 · La caja de listas -->
-        <section class="scene vault" data-level="03" aria-label="Nivel 3 · La caja de listas">
+        <section class="scene vault" data-level="03" aria-label="Nivel 3 · La caja de listas" data-i18n-aria="03.aria">
           <header class="scene-copy">
-            <p class="eyebrow">Cámara acorazada</p>
-            <h1>Bajo llave.</h1>
-            <p class="lead">Reconstruye una lista con viñetas para abrir la caja fuerte.</p>
+            <p class="eyebrow" data-i18n="03.eyebrow">Cámara acorazada</p>
+            <h1 data-i18n="03.title">Bajo llave.</h1>
+            <p class="lead" data-i18n="03.lead">Reconstruye una lista con viñetas para abrir la caja fuerte.</p>
           </header>
           <div class="vault-set">
             <div class="challenge combo">
-              <pre class="code-example"><code>&lt;…&gt;
+              <pre class="code-example"><code data-i18n="03.code">&lt;…&gt;
   &lt;…&gt;Llave&lt;/…&gt;
 &lt;/…&gt;</code></pre>
               <fieldset>
-                <legend>Etiqueta de la lista con viñetas</legend>
+                <legend data-i18n="03.q1">Etiqueta de la lista con viñetas</legend>
                 <div class="challenge-options">
                   <label class="control choice"><input type="radio" name="lista-padre" id="list-ol"><span><code>&lt;ol&gt;</code></span></label>
                   <label class="control choice"><input type="radio" name="lista-padre" id="list-ul"><span><code>&lt;ul&gt;</code></span></label>
@@ -148,7 +166,7 @@
                 </div>
               </fieldset>
               <fieldset>
-                <legend>Etiqueta de cada elemento de la lista</legend>
+                <legend data-i18n="03.q2">Etiqueta de cada elemento de la lista</legend>
                 <div class="challenge-options">
                   <label class="control choice"><input type="radio" name="lista-hijo" id="item-p"><span><code>&lt;p&gt;</code></span></label>
                   <label class="control choice"><input type="radio" name="lista-hijo" id="item-li"><span><code>&lt;li&gt;</code></span></label>
@@ -156,31 +174,31 @@
                 </div>
               </fieldset>
               <div class="challenge-feedback" role="status">
-                <p class="ready">Elige las dos etiquetas.</p>
-                <p class="retry">Revisa ambos niveles. La lista es el contenedor y cada elemento va dentro.</p>
-                <p class="solved">Lista válida. La caja se ha abierto. <span class="exit-instruction">Pulsa el botón rojo para pasar a la siguiente sala.</span></p>
+                <p class="ready" data-i18n="03.ready">Elige las dos etiquetas.</p>
+                <p class="retry" data-i18n="03.retry">Revisa ambos niveles. La lista es el contenedor y cada elemento va dentro.</p>
+                <p class="solved"><span data-i18n="03.solved">Lista válida. La caja se ha abierto.</span> <span class="exit-instruction" data-i18n="ui.exitNext">Pulsa el botón rojo para completar el nivel.</span></p>
               </div>
             </div>
             <div class="safe" aria-hidden="true"><div class="safe-door"><i></i><i></i><i></i><i></i><b></b></div></div>
             <div class="vault-prize">
               <label class="control big-button exit-button">
                 <input type="radio" class="advance" name="capitulo" value="04">
-                <span class="sr-only">Pulsa el botón rojo para avanzar</span>
+                <span class="sr-only" data-i18n="ui.pressExit">Pulsa el botón rojo para completar el nivel</span>
                 <span class="button-model" aria-hidden="true"><i class="plinth"></i><i class="barrel"></i><i class="cap"><i class="face"><b></b><b></b><em></em></i></i></span>
-                <span class="exit-status exit-locked">Bloqueado</span>
-                <span class="exit-status exit-open" aria-hidden="true">Disponible</span>
+                <span class="exit-status exit-locked" data-i18n="ui.locked">Bloqueado</span>
+                <span class="exit-status exit-open" aria-hidden="true" data-i18n="ui.open">Disponible</span>
               </label>
             </div>
           </div>
         </section>
 
         <!-- Nivel 4 · El modelo de caja -->
-        <section class="scene disguise" data-level="04" aria-label="Nivel 4 · El modelo de caja">
+        <section class="scene disguise" data-level="04" aria-label="Nivel 4 · El modelo de caja" data-i18n-aria="04.aria">
           <div class="disguise-poster">
             <header class="scene-copy">
-              <p class="eyebrow">Taller de Don Verdín</p>
-              <h1>Que encaje.</h1>
-              <p class="lead">El botón necesita un marco de 100 px. Averigua cuánto mide la caja y cómo ajustarla.</p>
+              <p class="eyebrow" data-i18n="04.eyebrow">Taller de Don Verdín</p>
+              <h1 data-i18n="04.title">Que encaje.</h1>
+              <p class="lead" data-i18n="04.lead">El botón necesita un marco de 100 px. Averigua cuánto mide la caja y cómo ajustarla.</p>
             </header>
             <div class="challenge-set">
               <div class="challenge exercise-panel">
@@ -188,7 +206,7 @@
 border: 5px solid;
 box-sizing: content-box;</code></pre>
                 <fieldset>
-                  <legend>¿Qué ancho exterior tiene esta caja?</legend>
+                  <legend data-i18n="04.q1">¿Qué ancho exterior tiene esta caja?</legend>
                   <div class="challenge-options">
                     <label class="control choice"><input type="radio" name="ancho" id="width-115"><span><code>115px</code></span></label>
                     <label class="control choice"><input type="radio" name="ancho" id="width-120"><span><code>120px</code></span></label>
@@ -196,7 +214,7 @@ box-sizing: content-box;</code></pre>
                   </div>
                 </fieldset>
                 <fieldset>
-                  <legend>¿Qué valor incluye el relleno y el borde dentro de width?</legend>
+                  <legend data-i18n="04.q2">¿Qué valor incluye el relleno y el borde dentro de width?</legend>
                   <div class="challenge-options">
                     <label class="control choice"><input type="radio" name="modelo" id="model-content"><span><code>content-box</code></span></label>
                     <label class="control choice"><input type="radio" name="modelo" id="model-border"><span><code>border-box</code></span></label>
@@ -204,17 +222,17 @@ box-sizing: content-box;</code></pre>
                   </div>
                 </fieldset>
                 <div class="challenge-feedback" role="status">
-                  <p class="ready">Completa las dos respuestas.</p>
-                  <p class="retry">Cuenta el relleno y el borde a la izquierda y a la derecha.</p>
-                  <p class="solved">130 px con content-box. Con border-box, la caja completa mide 100 px. <span class="exit-instruction">Pulsa el botón rojo para pasar a la siguiente sala.</span></p>
+                  <p class="ready" data-i18n="04.ready">Completa las dos respuestas.</p>
+                  <p class="retry" data-i18n="04.retry">Cuenta el relleno y el borde a la izquierda y a la derecha.</p>
+                  <p class="solved"><span data-i18n="04.solved">130 px con content-box. Con border-box, la caja completa mide 100 px.</span> <span class="exit-instruction" data-i18n="ui.exitNext">Pulsa el botón rojo para completar el nivel.</span></p>
                 </div>
                 <div class="exit-console">
                   <label class="control big-button exit-button">
                     <input type="radio" class="advance" name="capitulo" value="05">
-                    <span class="sr-only">Pulsa el botón rojo para avanzar</span>
+                    <span class="sr-only" data-i18n="ui.pressExit">Pulsa el botón rojo para completar el nivel</span>
                     <span class="button-model" aria-hidden="true"><i class="plinth"></i><i class="barrel"></i><i class="cap"></i></span>
-                    <span class="exit-status exit-locked">Bloqueado</span>
-                    <span class="exit-status exit-open" aria-hidden="true">Disponible</span>
+                    <span class="exit-status exit-locked" data-i18n="ui.locked">Bloqueado</span>
+                    <span class="exit-status exit-open" aria-hidden="true" data-i18n="ui.open">Disponible</span>
                   </label>
                 </div>
               </div>
@@ -230,16 +248,16 @@ box-sizing: content-box;</code></pre>
         </section>
 
         <!-- Nivel 5 · La cuadrícula espacial -->
-        <section class="scene gravity" data-level="05" aria-label="Nivel 5 · La cuadrícula espacial">
+        <section class="scene gravity" data-level="05" aria-label="Nivel 5 · La cuadrícula espacial" data-i18n-aria="05.aria">
           <header class="scene-copy">
-            <p class="eyebrow">Laboratorio sin gravedad</p>
-            <h1>Ordena los módulos.</h1>
-            <p class="lead">Haz que los cuatro módulos ocupen dos columnas en la vista estrecha y una fila de cuatro en la vista ancha.</p>
+            <p class="eyebrow" data-i18n="05.eyebrow">Laboratorio sin gravedad</p>
+            <h1 data-i18n="05.title">Ordena los módulos.</h1>
+            <p class="lead" data-i18n="05.lead">Haz que los cuatro módulos ocupen dos columnas en la vista estrecha y una fila de cuatro en la vista ancha.</p>
           </header>
           <div class="space-stage">
             <div class="challenge exercise-panel">
               <fieldset>
-                <legend>¿Qué valor de display crea una cuadrícula?</legend>
+                <legend data-i18n="05.q1">¿Qué valor de display crea una cuadrícula?</legend>
                 <div class="challenge-options">
                   <label class="control choice"><input type="radio" name="modo-grid" id="layout-flex"><span><code>flex</code></span></label>
                   <label class="control choice"><input type="radio" name="modo-grid" id="layout-grid"><span><code>grid</code></span></label>
@@ -247,7 +265,7 @@ box-sizing: content-box;</code></pre>
                 </div>
               </fieldset>
               <fieldset>
-                <legend>Valor de grid-template-columns en la vista estrecha</legend>
+                <legend data-i18n="05.q2">Valor de grid-template-columns en la vista estrecha</legend>
                 <div class="challenge-options">
                   <label class="control choice"><input type="radio" name="columnas-base" id="grid-small-one"><span><code>1fr</code></span></label>
                   <label class="control choice"><input type="radio" name="columnas-base" id="grid-small-two"><span><code>repeat(2, 1fr)</code></span></label>
@@ -255,7 +273,7 @@ box-sizing: content-box;</code></pre>
                 </div>
               </fieldset>
               <fieldset>
-                <legend>Valor dentro de @media (min-width: 48rem)</legend>
+                <legend data-i18n="05.q3">Valor dentro de @media (min-width: 48rem)</legend>
                 <div class="challenge-options">
                   <label class="control choice"><input type="radio" name="columnas-wide" id="grid-wide-two"><span><code>repeat(2, 1fr)</code></span></label>
                   <label class="control choice"><input type="radio" name="columnas-wide" id="grid-wide-four"><span><code>repeat(4, 1fr)</code></span></label>
@@ -263,28 +281,28 @@ box-sizing: content-box;</code></pre>
                 </div>
               </fieldset>
               <div class="challenge-feedback" role="status">
-                <p class="ready">Elige el modo y las columnas de ambas vistas.</p>
-                <p class="retry">Mira las dos vistas. La base va primero y la media query cambia solo la vista ancha.</p>
-                <p class="solved">Dos columnas en la vista estrecha y cuatro en la ancha. Órbita estable. <span class="exit-instruction">Pulsa el botón rojo para pasar a la siguiente sala.</span></p>
+                <p class="ready" data-i18n="05.ready">Elige el modo y las columnas de ambas vistas.</p>
+                <p class="retry" data-i18n="05.retry">Mira las dos vistas. La base va primero y la media query cambia solo la vista ancha.</p>
+                <p class="solved"><span data-i18n="05.solved">Dos columnas en la vista estrecha y cuatro en la ancha. Órbita estable.</span> <span class="exit-instruction" data-i18n="ui.exitNext">Pulsa el botón rojo para completar el nivel.</span></p>
               </div>
               <div class="exit-console">
                 <label class="control big-button exit-button">
                   <input type="radio" class="advance" name="capitulo" value="06">
-                  <span class="sr-only">Pulsa el botón rojo para avanzar</span>
+                  <span class="sr-only" data-i18n="ui.pressExit">Pulsa el botón rojo para completar el nivel</span>
                   <span class="button-model" aria-hidden="true"><i class="plinth"></i><i class="barrel"></i><i class="cap"></i></span>
-                  <span class="exit-status exit-locked">Bloqueado</span>
-                  <span class="exit-status exit-open" aria-hidden="true">Disponible</span>
+                  <span class="exit-status exit-locked" data-i18n="ui.locked">Bloqueado</span>
+                  <span class="exit-status exit-open" aria-hidden="true" data-i18n="ui.open">Disponible</span>
                 </label>
               </div>
             </div>
             <div class="grid-demos">
               <i class="debris debris-a" aria-hidden="true">0 g</i>
               <div class="grid-demo">
-                <p>Vista estrecha</p>
+                <p data-i18n="05.demo">Vista estrecha</p>
                 <div class="grid-cells grid-narrow" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i></div>
               </div>
               <div class="grid-demo">
-                <p>Vista ancha</p>
+                <p data-i18n="05.demo2">Vista ancha</p>
                 <div class="grid-cells grid-wide" aria-hidden="true"><i>1</i><i>2</i><i>3</i><i>4</i></div>
               </div>
             </div>
@@ -292,20 +310,20 @@ box-sizing: content-box;</code></pre>
         </section>
 
         <!-- Nivel 6 · El juicio de la cascada -->
-        <section class="scene court" data-level="06" aria-label="Nivel 6 · El juicio de la cascada">
+        <section class="scene court" data-level="06" aria-label="Nivel 6 · El juicio de la cascada" data-i18n-aria="06.aria">
           <header class="scene-copy">
-            <p class="eyebrow">Juzgado de estilos</p>
-            <h1>¿Qué regla gana?</h1>
-            <p class="lead">Tres reglas compiten por el mismo botón. El juez quiere saber cuál se aplica y qué ocurre si añades otra.</p>
+            <p class="eyebrow" data-i18n="06.eyebrow">Juzgado de estilos</p>
+            <h1 data-i18n="06.title">¿Qué regla gana?</h1>
+            <p class="lead" data-i18n="06.lead">Tres reglas compiten por el mismo botón. El juez quiere saber cuál se aplica y qué ocurre si añades otra.</p>
           </header>
           <div class="challenge-set">
             <div class="challenge exercise-panel">
-              <pre class="code-example"><code>/* Elemento: &lt;button class=&quot;salida&quot;&gt; */
+              <pre class="code-example"><code data-i18n="06.code">/* Elemento: &lt;button class=&quot;salida&quot;&gt; */
 .salida { color: red; }
 button  { color: green; }
 .salida { color: purple; }</code></pre>
               <fieldset>
-                <legend>Con estas tres reglas, ¿cuál es el color final?</legend>
+                <legend data-i18n="06.q1">Con estas tres reglas, ¿cuál es el color final?</legend>
                 <div class="challenge-options">
                   <label class="control choice"><input type="radio" name="cascada-primera" id="cascade-red"><span><code>red</code></span></label>
                   <label class="control choice"><input type="radio" name="cascada-primera" id="cascade-green"><span><code>green</code></span></label>
@@ -313,7 +331,7 @@ button  { color: green; }
                 </div>
               </fieldset>
               <fieldset>
-                <legend>Si añades .salida { color: blue; } al final, ¿qué color queda?</legend>
+                <legend data-i18n="06.q2">Si añades .salida { color: blue; } al final, ¿qué color queda?</legend>
                 <div class="challenge-options">
                   <label class="control choice"><input type="radio" name="cascada-segunda" id="cascade-new-red"><span><code>red</code></span></label>
                   <label class="control choice"><input type="radio" name="cascada-segunda" id="cascade-new-blue"><span><code>blue</code></span></label>
@@ -321,41 +339,41 @@ button  { color: green; }
                 </div>
               </fieldset>
               <div class="challenge-feedback" role="status">
-                <p class="ready">Emite un veredicto para cada situación.</p>
-                <p class="retry">Una clase vence a una etiqueta. Si empatan en especificidad, mira cuál aparece después.</p>
-                <p class="solved">Gana purple entre las reglas originales. La nueva regla de clase empata y, al ir después, gana blue. <span class="exit-instruction">Pulsa el botón rojo para pasar a la siguiente sala.</span></p>
+                <p class="ready" data-i18n="06.ready">Emite un veredicto para cada situación.</p>
+                <p class="retry" data-i18n="06.retry">Una clase vence a una etiqueta. Si empatan en especificidad, mira cuál aparece después.</p>
+                <p class="solved"><span data-i18n="06.solved">Gana purple entre las reglas originales. La nueva regla de clase empata y, al ir después, gana blue.</span> <span class="exit-instruction" data-i18n="ui.exitNext">Pulsa el botón rojo para completar el nivel.</span></p>
               </div>
               <div class="exit-console">
                 <label class="control big-button exit-button">
                   <input type="radio" class="advance" name="capitulo" value="07">
-                  <span class="sr-only">Pulsa el botón rojo para avanzar</span>
+                  <span class="sr-only" data-i18n="ui.pressExit">Pulsa el botón rojo para completar el nivel</span>
                   <span class="button-model" aria-hidden="true"><i class="plinth"></i><i class="barrel"></i><i class="cap"></i></span>
-                  <span class="exit-status exit-locked">Bloqueado</span>
-                  <span class="exit-status exit-open" aria-hidden="true">Disponible</span>
+                  <span class="exit-status exit-locked" data-i18n="ui.locked">Bloqueado</span>
+                  <span class="exit-status exit-open" aria-hidden="true" data-i18n="ui.open">Disponible</span>
                 </label>
               </div>
             </div>
             <div class="judge" aria-hidden="true">
-              <div class="wig"></div><i><b></b><b></b></i><em></em><div class="bench">JUZGADO CSS</div>
+              <div class="wig"></div><i><b></b><b></b></i><em></em><div class="bench" data-i18n="06.bench">JUZGADO CSS</div>
             </div>
           </div>
         </section>
 
         <!-- Nivel 7 · El formulario roto -->
-        <section class="scene existential" data-level="07" aria-label="Nivel 7 · El formulario roto">
+        <section class="scene existential" data-level="07" aria-label="Nivel 7 · El formulario roto" data-i18n-aria="07.aria">
           <header class="scene-copy">
-            <p class="eyebrow">Inspección de código</p>
-            <h1>¿Dónde está mi <code>id</code>?</h1>
-            <p class="lead">La etiqueta «Clave» debe enfocar el campo al pulsarla. El control «Ver pista» debe permanecer dentro del formulario sin enviarlo.</p>
+            <p class="eyebrow" data-i18n="07.eyebrow">Inspección de código</p>
+            <h1 data-i18n="07.title">¿Dónde está mi <code>id</code>?</h1>
+            <p class="lead" data-i18n="07.lead">La etiqueta «Clave» debe enfocar el campo al pulsarla. El control «Ver pista» debe permanecer dentro del formulario sin enviarlo.</p>
           </header>
           <div class="source-code">
             <div class="source-header"><i aria-hidden="true"></i> salida.html</div>
             <div class="challenge exercise-panel">
-              <pre class="code-example"><code>&lt;label A=&quot;clave&quot;&gt;Clave&lt;/label&gt;
+              <pre class="code-example"><code data-i18n="07.code">&lt;label A=&quot;clave&quot;&gt;Clave&lt;/label&gt;
 &lt;input B=&quot;clave&quot;&gt;
 &lt;button type=&quot;C&quot;&gt;Ver pista&lt;/button&gt;</code></pre>
               <fieldset>
-                <legend>A · Atributo de &lt;label&gt; que enlaza con el campo</legend>
+                <legend data-i18n="07.q1">A · Atributo de &lt;label&gt; que enlaza con el campo</legend>
                 <div class="challenge-options">
                   <label class="control choice"><input type="radio" name="atributo-etiqueta" id="form-label-name"><span><code>name</code></span></label>
                   <label class="control choice"><input type="radio" name="atributo-etiqueta" id="form-label-for"><span><code>for</code></span></label>
@@ -363,7 +381,7 @@ button  { color: green; }
                 </div>
               </fieldset>
               <fieldset>
-                <legend>B · Atributo de &lt;input&gt; al que apunta la etiqueta</legend>
+                <legend data-i18n="07.q2">B · Atributo de &lt;input&gt; al que apunta la etiqueta</legend>
                 <div class="challenge-options">
                   <label class="control choice"><input type="radio" name="atributo-campo" id="form-field-for"><span><code>for</code></span></label>
                   <label class="control choice"><input type="radio" name="atributo-campo" id="form-field-name"><span><code>name</code></span></label>
@@ -371,7 +389,7 @@ button  { color: green; }
                 </div>
               </fieldset>
               <fieldset>
-                <legend>C · Tipo del botón que evita enviar el formulario</legend>
+                <legend data-i18n="07.q3">C · Tipo del botón que evita enviar el formulario</legend>
                 <div class="challenge-options">
                   <label class="control choice"><input type="radio" name="tipo-boton" id="form-type-reset"><span><code>reset</code></span></label>
                   <label class="control choice"><input type="radio" name="tipo-boton" id="form-type-button"><span><code>button</code></span></label>
@@ -379,65 +397,65 @@ button  { color: green; }
                 </div>
               </fieldset>
               <div class="challenge-feedback" role="status">
-                <p class="ready">Completa los tres huecos.</p>
-                <p class="retry">A y B deben enlazar el mismo valor. C debe ser un botón de acción común.</p>
-                <p class="solved">La etiqueta ya enfoca el campo y el botón de pista no envía el formulario. <span class="exit-instruction">Pulsa el botón rojo para pasar a la siguiente sala.</span></p>
+                <p class="ready" data-i18n="07.ready">Completa los tres huecos.</p>
+                <p class="retry" data-i18n="07.retry">A y B deben enlazar el mismo valor. C debe ser un botón de acción común.</p>
+                <p class="solved"><span data-i18n="07.solved">La etiqueta ya enfoca el campo y el botón de pista no envía el formulario.</span> <span class="exit-instruction" data-i18n="ui.exitNext">Pulsa el botón rojo para completar el nivel.</span></p>
               </div>
             </div>
           </div>
           <label class="control big-button exit-button">
             <input type="radio" class="advance" name="capitulo" value="08">
-            <span class="sr-only">Pulsa el botón rojo para avanzar</span>
+            <span class="sr-only" data-i18n="ui.pressExit">Pulsa el botón rojo para completar el nivel</span>
             <span class="button-model" aria-hidden="true"><i class="plinth"></i><i class="barrel"></i><i class="cap"><i class="face"><b></b><b></b><em></em></i></i></span>
-            <span class="exit-status exit-locked">Bloqueado</span>
-            <span class="exit-status exit-open" aria-hidden="true">Disponible</span>
+            <span class="exit-status exit-locked" data-i18n="ui.locked">Bloqueado</span>
+            <span class="exit-status exit-open" aria-hidden="true" data-i18n="ui.open">Disponible</span>
           </label>
         </section>
 
         <!-- Nivel 8 · El parche de CSS -->
-        <section class="scene rebellion" data-level="08" aria-label="Nivel 8 · El parche de CSS">
+        <section class="scene rebellion" data-level="08" aria-label="Nivel 8 · El parche de CSS" data-i18n-aria="08.aria">
           <div class="property-storm" aria-hidden="true"><span>transform</span><span>position</span><span>!important</span><span>display</span><span>border-radius</span><span>overflow</span></div>
           <header class="scene-copy">
-            <p class="eyebrow">Conflicto de estilos</p>
-            <h1>¡Me niego a renderizar!</h1>
-            <p class="lead">Haz que el botón vuelva a ser redondo y colócalo en el centro. Puedes ver los cambios al instante.</p>
+            <p class="eyebrow" data-i18n="08.eyebrow">Conflicto de estilos</p>
+            <h1 data-i18n="08.title">¡Me niego a renderizar!</h1>
+            <p class="lead" data-i18n="08.lead">Haz que el botón vuelva a ser redondo y colócalo en el centro. Puedes ver los cambios al instante.</p>
           </header>
           <div class="challenge-set">
             <div class="challenge css-patch">
               <fieldset>
-                <legend>¿Qué valor de <code>border-radius</code> redondea el botón?</legend>
+                <legend data-i18n="08.q1">¿Qué valor de <code>border-radius</code> redondea el botón?</legend>
                 <div class="challenge-options">
                   <label class="control choice"><input type="radio" name="forma" id="css-square"><span><code>0</code></span></label>
                   <label class="control choice"><input type="radio" name="forma" id="css-round"><span><code>50%</code></span></label>
                 </div>
               </fieldset>
               <fieldset>
-                <legend>¿Qué valor de <code>place-items</code> coloca el botón en el centro?</legend>
+                <legend data-i18n="08.q2">¿Qué valor de <code>place-items</code> coloca el botón en el centro?</legend>
                 <div class="challenge-options">
                   <label class="control choice"><input type="radio" name="alineacion" id="css-center"><span><code>center</code></span></label>
                   <label class="control choice"><input type="radio" name="alineacion" id="css-start"><span><code>start</code></span></label>
                 </div>
               </fieldset>
               <div class="challenge-feedback" role="status">
-                <p class="ready">Elige una opción en cada fila.</p>
-                <p class="retry">Con <code>0</code> las esquinas siguen rectas. Para centrar, busca el valor que significa «centro».</p>
-                <p class="solved">Parche aplicado. El botón vuelve a su sitio. <span class="exit-instruction">Pulsa el botón rojo para pasar a la siguiente sala.</span></p>
+                <p class="ready" data-i18n="08.ready">Elige una opción en cada fila.</p>
+                <p class="retry" data-i18n="08.retry">Con <code>0</code> las esquinas siguen rectas. Para centrar, busca el valor que significa «centro».</p>
+                <p class="solved"><span data-i18n="08.solved">Parche aplicado. El botón vuelve a su sitio.</span> <span class="exit-instruction" data-i18n="ui.exitNext">Pulsa el botón rojo para completar el nivel.</span></p>
               </div>
             </div>
             <div class="revolt-stage">
               <label class="control big-button exit-button">
                 <input type="radio" class="advance" name="capitulo" value="09">
-                <span class="sr-only">Pulsa el botón rojo para avanzar</span>
+                <span class="sr-only" data-i18n="ui.pressExit">Pulsa el botón rojo para completar el nivel</span>
                 <span class="button-model" aria-hidden="true"><i class="plinth"></i><i class="barrel"></i><i class="cap"><i class="face"><b></b><b></b><em></em></i></i></span>
-                <span class="exit-status exit-locked">Bloqueado</span>
-                <span class="exit-status exit-open" aria-hidden="true">Disponible</span>
+                <span class="exit-status exit-locked" data-i18n="ui.locked">Bloqueado</span>
+                <span class="exit-status exit-open" aria-hidden="true" data-i18n="ui.open">Disponible</span>
               </label>
             </div>
           </div>
         </section>
 
         <!-- Nivel 9 · Los selectores del derrumbe -->
-        <section class="scene destruction" data-level="09" aria-label="Nivel 9 · Los selectores del derrumbe">
+        <section class="scene destruction" data-level="09" aria-label="Nivel 9 · Los selectores del derrumbe" data-i18n-aria="09.aria">
           <div class="shards" aria-hidden="true">
             <i class="shard-1"></i>
             <i class="shard-2"></i>
@@ -453,9 +471,9 @@ button  { color: green; }
             <i class="shard-12"></i>
           </div>
           <header class="scene-copy">
-            <p class="eyebrow">Fallo de contención</p>
-            <h1>TODO SE DESMONTA.</h1>
-            <p class="lead">Recupera la pieza A. Está directamente dentro de la sala. La pieza B está dentro de otro elemento.</p>
+            <p class="eyebrow" data-i18n="09.eyebrow">Fallo de contención</p>
+            <h1 data-i18n="09.title">TODO SE DESMONTA.</h1>
+            <p class="lead" data-i18n="09.lead">Recupera la pieza A. Está directamente dentro de la sala. La pieza B está dentro de otro elemento.</p>
           </header>
           <div class="challenge-set selector-set">
             <div class="selector-map">
@@ -466,69 +484,69 @@ button  { color: green; }
             </div>
             <div class="challenge reconstruction">
               <fieldset>
-                <legend>¿Qué selector encuentra solo A?</legend>
+                <legend data-i18n="09.q1">¿Qué selector encuentra solo A?</legend>
                 <div class="challenge-options">
                   <label class="control choice"><input type="radio" name="selector-hijo" id="scope-descendant"><span><code>.sala .pista</code></span></label>
                   <label class="control choice"><input type="radio" name="selector-hijo" id="scope-child"><span><code>.sala &gt; .pista</code></span></label>
                 </div>
               </fieldset>
               <div class="challenge-feedback" role="status">
-                <p class="ready">Elige uno de los dos selectores.</p>
-                <p class="retry">Con un espacio se seleccionan A y B. El signo <code>&gt;</code> selecciona solo a los hijos directos.</p>
-                <p class="solved">Pieza A recuperada. Queda reparar la salida. <span class="exit-instruction">Pulsa el botón rojo para pasar a la siguiente sala.</span></p>
+                <p class="ready" data-i18n="09.ready">Elige uno de los dos selectores.</p>
+                <p class="retry" data-i18n="09.retry">Con un espacio se seleccionan A y B. El signo <code>&gt;</code> selecciona solo a los hijos directos.</p>
+                <p class="solved"><span data-i18n="09.solved">Pieza A recuperada. Queda reparar la salida.</span> <span class="exit-instruction" data-i18n="ui.exitNext">Pulsa el botón rojo para completar el nivel.</span></p>
               </div>
             </div>
             <div class="destruction-stage">
               <label class="control big-button exit-button">
                 <input type="radio" class="advance" name="capitulo" value="10">
-                <span class="sr-only">Pulsa el botón rojo para avanzar</span>
+                <span class="sr-only" data-i18n="ui.pressExit">Pulsa el botón rojo para completar el nivel</span>
                 <span class="button-model" aria-hidden="true"><i class="plinth"></i><i class="barrel"></i><i class="cap"><i class="face"><b></b><b></b><em></em></i></i></span>
-                <span class="exit-status exit-locked">Bloqueado</span>
-                <span class="exit-status exit-open" aria-hidden="true">Disponible</span>
+                <span class="exit-status exit-locked" data-i18n="ui.locked">Bloqueado</span>
+                <span class="exit-status exit-open" aria-hidden="true" data-i18n="ui.open">Disponible</span>
               </label>
             </div>
           </div>
         </section>
 
         <!-- Nivel 10 · El parche final -->
-        <section class="scene error" data-level="10" aria-label="Nivel 10 · El parche final">
+        <section class="scene error" data-level="10" aria-label="Nivel 10 · El parche final" data-i18n-aria="10.aria">
           <div class="error-window">
-            <div class="error-titlebar"><span>Simulación del juego</span><span aria-hidden="true">▣</span></div>
+            <div class="error-titlebar"><span data-i18n="10.window">Simulación del juego</span><span aria-hidden="true">▣</span></div>
             <div class="error-body">
               <p class="error-face" aria-hidden="true">: (</p>
               <header class="scene-copy">
-                <p class="eyebrow">Informe de daños</p>
-                <h1>ERROR 404: salida no encontrada.</h1>
-                <p class="lead">Solo faltan dos retoques para abrir la salida. Elige una opción en cada fila.</p>
+                <p class="eyebrow" data-i18n="10.eyebrow">Informe de daños</p>
+                <h1 data-i18n="10.title">ERROR 404: salida no encontrada.</h1>
+                <p class="lead" data-i18n="10.lead">Solo faltan dos retoques para abrir la salida. Elige una opción en cada fila.</p>
               </header>
               <p class="error-code"><code>INCIDENTE: BOTÓN_PULSADO</code></p>
               <div class="challenge relay-panel">
                 <fieldset>
-                  <legend>1 · ¿Qué atributo da el nombre «Salir» al botón para un lector de pantalla?</legend>
+                  <legend data-i18n="10.q1">1 · ¿Qué atributo da el nombre «Salir» al botón para un lector de pantalla?</legend>
                   <div class="challenge-options">
                     <label class="control choice"><input type="radio" name="parche-nombre" id="patch-aria"><span><code>aria-label=&quot;Salir&quot;</code></span></label>
                     <label class="control choice"><input type="radio" name="parche-nombre" id="patch-class"><span><code>class=&quot;Salir&quot;</code></span></label>
                   </div>
                 </fieldset>
                 <fieldset>
-                  <legend>2 · ¿Qué selector resalta el botón al llegar con la tecla Tab?</legend>
+                  <legend data-i18n="10.q2">2 · ¿Qué selector resalta el botón al llegar con la tecla Tab?</legend>
                   <div class="challenge-options">
                     <label class="control choice"><input type="radio" name="parche-foco" id="patch-focus"><span><code>.salida:focus-visible</code></span></label>
                     <label class="control choice"><input type="radio" name="parche-foco" id="patch-hover"><span><code>.salida:hover</code></span></label>
                   </div>
                 </fieldset>
                 <div class="challenge-feedback" role="status">
-                  <p class="ready">Elige un atributo HTML y un selector CSS.</p>
-                  <p class="retry">Una clase sirve para aplicar estilos. El selector <code>:hover</code> responde al ratón.</p>
-                  <p class="solved">Parche válido. La puerta de salida ya responde. <span class="exit-instruction">Pulsa el botón rojo para salir.</span></p>
+                  <p class="ready" data-i18n="10.ready">Elige un atributo HTML y un selector CSS.</p>
+                  <p class="retry" data-i18n="10.retry">Una clase sirve para aplicar estilos. El selector <code>:hover</code> responde al ratón.</p>
+                  <p class="solved"><span data-i18n="10.solved">Parche válido. La puerta de salida ya responde.</span> <span class="exit-instruction" data-i18n="ui.exitNext">Pulsa el botón rojo para completar el nivel.</span></p>
                 </div>
                 <div class="exit-console">
                   <label class="control big-button exit-button">
                     <input type="radio" class="advance" name="capitulo" value="out">
-                    <span class="sr-only">Pulsa el botón rojo para salir</span>
+                    <span class="sr-only" data-i18n="ui.pressExit">Pulsa el botón rojo para completar el nivel</span>
                     <span class="button-model" aria-hidden="true"><i class="plinth"></i><i class="barrel"></i><i class="cap"></i></span>
-                    <span class="exit-status exit-locked">Bloqueado</span>
-                    <span class="exit-status exit-open" aria-hidden="true">Disponible</span>
+                    <span class="exit-status exit-locked" data-i18n="ui.locked">Bloqueado</span>
+                    <span class="exit-status exit-open" aria-hidden="true" data-i18n="ui.open">Disponible</span>
                   </label>
                 </div>
               </div>
@@ -536,52 +554,292 @@ button  { color: green; }
           </div>
         </section>
 
-        <!-- Salida abierta -->
-        <section class="scene finale quiet" data-level="out" aria-label="Salida abierta">
+        <!-- Livello 11 -->
+        <section class="scene flex-scene queue" data-level="11" data-i18n-aria="11.aria">
           <header class="scene-copy">
-            <p class="eyebrow">Sistema restaurado</p>
-            <h1>Has escapado<span>.</span></h1>
-            <p class="lead">Has reparado el HTML y el CSS. La página vuelve a estar en calma.</p>
+            <p class="eyebrow" data-i18n="11.eyebrow"></p>
+            <h1 data-i18n="11.title"></h1>
+            <p class="lead" data-i18n="11.lead"></p>
+          </header>
+          <div class="challenge-set flex-set">
+            <div class="challenge exercise-panel">
+              <fieldset>
+                <legend data-i18n="11.q1"></legend>
+                <div class="challenge-options">
+                  <label class="control choice"><input type="radio" name="fx-display" id="fx-display-block" data-prop="display" data-val="block"><span><code>display: block</code></span></label>
+                  <label class="control choice"><input type="radio" name="fx-display" id="fx-display-flex" data-prop="display" data-val="flex"><span><code>display: flex</code></span></label>
+                  <label class="control choice"><input type="radio" name="fx-display" id="fx-display-inline" data-prop="display" data-val="inline"><span><code>display: inline</code></span></label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend data-i18n="11.q2"></legend>
+                <div class="challenge-options">
+                  <label class="control choice"><input type="radio" name="fx-gap" id="fx-gap-gap" data-prop="gap" data-val="1.5rem"><span><code>gap: 1.5rem</code></span></label>
+                  <label class="control choice"><input type="radio" name="fx-gap" id="fx-gap-padding" data-prop="padding" data-val="1.5rem"><span><code>padding: 1.5rem</code></span></label>
+                  <label class="control choice"><input type="radio" name="fx-gap" id="fx-gap-space" data-prop="space" data-val="1.5rem"><span><code>space: 1.5rem</code></span></label>
+                </div>
+              </fieldset>
+              <div class="challenge-feedback" role="status">
+                <p class="ready" data-i18n="11.ready"></p>
+                <p class="retry" data-i18n="11.retry"></p>
+                <p class="solved"><span data-i18n="11.solved"></span> <span class="exit-instruction" data-i18n="ui.exitNext"></span></p>
+              </div>
+              <div class="exit-console">
+                <label class="control big-button exit-button">
+                  <input type="radio" class="advance" name="capitulo" value="next">
+                  <span class="sr-only" data-i18n="ui.pressExit"></span>
+                  <span class="button-model" aria-hidden="true"><i class="plinth"></i><i class="barrel"></i><i class="cap"></i></span>
+                  <span class="exit-status exit-locked" data-i18n="ui.locked"></span>
+                  <span class="exit-status exit-open" aria-hidden="true" data-i18n="ui.open"></span>
+                </label>
+              </div>
+            </div>
+            <div class="flex-stage" aria-hidden="true">
+              <div class="club-door"><span data-i18n="11.sign"></span></div>
+              <div class="flex-demo queue-line"><span class="big-button"><span class="button-model"><i class="plinth"></i><i class="barrel"></i><i class="cap"><i class="face"><b></b><b></b><em></em></i></i></span></span><span class="big-button"><span class="button-model"><i class="plinth"></i><i class="barrel"></i><i class="cap"></i></span></span><span class="big-button"><span class="button-model"><i class="plinth"></i><i class="barrel"></i><i class="cap"><i class="face"><b></b><b></b><em></em></i></i></span></span></div>
+              <div class="velvet-rope"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Livello 12 -->
+        <section class="scene flex-scene shy" data-level="12" data-i18n-aria="12.aria">
+          <header class="scene-copy">
+            <p class="eyebrow" data-i18n="12.eyebrow"></p>
+            <h1 data-i18n="12.title"></h1>
+            <p class="lead" data-i18n="12.lead"></p>
+          </header>
+          <div class="challenge-set flex-set">
+            <div class="challenge exercise-panel">
+              <fieldset>
+                <legend data-i18n="12.q1"></legend>
+                <div class="challenge-options">
+                  <label class="control choice"><input type="radio" name="fx-main" id="fx-main-justify" data-prop="justify-content" data-val="center"><span><code>justify-content: center</code></span></label>
+                  <label class="control choice"><input type="radio" name="fx-main" id="fx-main-align" data-prop="align-items" data-val="center"><span><code>align-items: center</code></span></label>
+                  <label class="control choice"><input type="radio" name="fx-main" id="fx-main-text" data-prop="text-align" data-val="center"><span><code>text-align: center</code></span></label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend data-i18n="12.q2"></legend>
+                <div class="challenge-options">
+                  <label class="control choice"><input type="radio" name="fx-cross" id="fx-cross-align" data-prop="align-items" data-val="center"><span><code>align-items: center</code></span></label>
+                  <label class="control choice"><input type="radio" name="fx-cross" id="fx-cross-vertical" data-prop="vertical-align" data-val="middle"><span><code>vertical-align: middle</code></span></label>
+                  <label class="control choice"><input type="radio" name="fx-cross" id="fx-cross-content" data-prop="align-content" data-val="center"><span><code>align-content: center</code></span></label>
+                </div>
+              </fieldset>
+              <div class="challenge-feedback" role="status">
+                <p class="ready" data-i18n="12.ready"></p>
+                <p class="retry" data-i18n="12.retry"></p>
+                <p class="solved"><span data-i18n="12.solved"></span> <span class="exit-instruction" data-i18n="ui.exitNext"></span></p>
+              </div>
+              <div class="exit-console">
+                <label class="control big-button exit-button">
+                  <input type="radio" class="advance" name="capitulo" value="next">
+                  <span class="sr-only" data-i18n="ui.pressExit"></span>
+                  <span class="button-model" aria-hidden="true"><i class="plinth"></i><i class="barrel"></i><i class="cap"></i></span>
+                  <span class="exit-status exit-locked" data-i18n="ui.locked"></span>
+                  <span class="exit-status exit-open" aria-hidden="true" data-i18n="ui.open"></span>
+                </label>
+              </div>
+            </div>
+            <div class="flex-stage" aria-hidden="true">
+              <div class="spot-stage">
+                <i class="spotlight"></i>
+                <div class="flex-demo shy-box"><span class="big-button"><span class="button-model"><i class="plinth"></i><i class="barrel"></i><i class="cap"><i class="face"><b></b><b></b><em></em></i></i></span></span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Livello 13 -->
+        <section class="scene flex-scene shelf" data-level="13" data-i18n-aria="13.aria">
+          <header class="scene-copy">
+            <p class="eyebrow" data-i18n="13.eyebrow"></p>
+            <h1 data-i18n="13.title"></h1>
+            <p class="lead" data-i18n="13.lead"></p>
+          </header>
+          <div class="challenge-set flex-set">
+            <div class="challenge exercise-panel">
+              <fieldset>
+                <legend data-i18n="13.q1"></legend>
+                <div class="challenge-options">
+                  <label class="control choice"><input type="radio" name="fx-shelf-a" id="fx-a-around" data-prop="justify-content" data-val="space-around" data-target=".shelf-a .flex-demo"><span><code>space-around</code></span></label>
+                  <label class="control choice"><input type="radio" name="fx-shelf-a" id="fx-a-between" data-prop="justify-content" data-val="space-between" data-target=".shelf-a .flex-demo"><span><code>space-between</code></span></label>
+                  <label class="control choice"><input type="radio" name="fx-shelf-a" id="fx-a-evenly" data-prop="justify-content" data-val="space-evenly" data-target=".shelf-a .flex-demo"><span><code>space-evenly</code></span></label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend data-i18n="13.q2"></legend>
+                <div class="challenge-options">
+                  <label class="control choice"><input type="radio" name="fx-shelf-b" id="fx-b-around" data-prop="justify-content" data-val="space-around" data-target=".shelf-b .flex-demo"><span><code>space-around</code></span></label>
+                  <label class="control choice"><input type="radio" name="fx-shelf-b" id="fx-b-between" data-prop="justify-content" data-val="space-between" data-target=".shelf-b .flex-demo"><span><code>space-between</code></span></label>
+                  <label class="control choice"><input type="radio" name="fx-shelf-b" id="fx-b-evenly" data-prop="justify-content" data-val="space-evenly" data-target=".shelf-b .flex-demo"><span><code>space-evenly</code></span></label>
+                </div>
+              </fieldset>
+              <div class="challenge-feedback" role="status">
+                <p class="ready" data-i18n="13.ready"></p>
+                <p class="retry" data-i18n="13.retry"></p>
+                <p class="solved"><span data-i18n="13.solved"></span> <span class="exit-instruction" data-i18n="ui.exitNext"></span></p>
+              </div>
+              <div class="exit-console">
+                <label class="control big-button exit-button">
+                  <input type="radio" class="advance" name="capitulo" value="next">
+                  <span class="sr-only" data-i18n="ui.pressExit"></span>
+                  <span class="button-model" aria-hidden="true"><i class="plinth"></i><i class="barrel"></i><i class="cap"></i></span>
+                  <span class="exit-status exit-locked" data-i18n="ui.locked"></span>
+                  <span class="exit-status exit-open" aria-hidden="true" data-i18n="ui.open"></span>
+                </label>
+              </div>
+            </div>
+            <div class="flex-stage" aria-hidden="true">
+              <div class="shelf-row shelf-a"><span class="shelf-label">A</span><div class="ghost-row" style="justify-content: space-between"><i class="ghost"></i><i class="ghost"></i><i class="ghost"></i></div><div class="flex-demo"><i class="chip">1</i><i class="chip">2</i><i class="chip">3</i></div></div>
+              <div class="shelf-row shelf-b"><span class="shelf-label">B</span><div class="ghost-row" style="justify-content: space-evenly"><i class="ghost"></i><i class="ghost"></i><i class="ghost"></i></div><div class="flex-demo"><i class="chip">1</i><i class="chip">2</i><i class="chip">3</i></div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Livello 14 -->
+        <section class="scene flex-scene buffet" data-level="14" data-i18n-aria="14.aria">
+          <header class="scene-copy">
+            <p class="eyebrow" data-i18n="14.eyebrow"></p>
+            <h1 data-i18n="14.title"></h1>
+            <p class="lead" data-i18n="14.lead"></p>
+          </header>
+          <div class="challenge-set flex-set">
+            <div class="challenge exercise-panel">
+              <fieldset>
+                <legend data-i18n="14.q1"></legend>
+                <div class="challenge-options">
+                  <label class="control choice"><input type="radio" name="fx-grow" id="fx-grow-grow" data-prop="flex-grow" data-val="1" data-target=".buffet-a .hungry"><span><code>flex-grow: 1</code></span></label>
+                  <label class="control choice"><input type="radio" name="fx-grow" id="fx-grow-shrink" data-prop="flex-shrink" data-val="1" data-target=".buffet-a .hungry"><span><code>flex-shrink: 1</code></span></label>
+                  <label class="control choice"><input type="radio" name="fx-grow" id="fx-grow-width" data-prop="width" data-val="auto" data-target=".buffet-a .hungry"><span><code>width: auto</code></span></label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend data-i18n="14.q2"></legend>
+                <div class="challenge-options">
+                  <label class="control choice"><input type="radio" name="fx-shrink" id="fx-shrink-zero" data-prop="flex-shrink" data-val="0" data-target=".buffet-b .tiny"><span><code>flex-shrink: 0</code></span></label>
+                  <label class="control choice"><input type="radio" name="fx-shrink" id="fx-shrink-grow" data-prop="flex-grow" data-val="0" data-target=".buffet-b .tiny"><span><code>flex-grow: 0</code></span></label>
+                  <label class="control choice"><input type="radio" name="fx-shrink" id="fx-shrink-min" data-prop="min-width" data-val="0" data-target=".buffet-b .tiny"><span><code>min-width: 0</code></span></label>
+                </div>
+              </fieldset>
+              <div class="challenge-feedback" role="status">
+                <p class="ready" data-i18n="14.ready"></p>
+                <p class="retry" data-i18n="14.retry"></p>
+                <p class="solved"><span data-i18n="14.solved"></span> <span class="exit-instruction" data-i18n="ui.exitNext"></span></p>
+              </div>
+              <div class="exit-console">
+                <label class="control big-button exit-button">
+                  <input type="radio" class="advance" name="capitulo" value="next">
+                  <span class="sr-only" data-i18n="ui.pressExit"></span>
+                  <span class="button-model" aria-hidden="true"><i class="plinth"></i><i class="barrel"></i><i class="cap"></i></span>
+                  <span class="exit-status exit-locked" data-i18n="ui.locked"></span>
+                  <span class="exit-status exit-open" aria-hidden="true" data-i18n="ui.open"></span>
+                </label>
+              </div>
+            </div>
+            <div class="flex-stage" aria-hidden="true">
+              <div class="table-row buffet-a"><span class="shelf-label">A</span><div class="flex-demo"><i class="dish">🍞</i><i class="dish hungry">😋</i><i class="dish">🧀</i></div></div>
+              <div class="table-row buffet-b"><span class="shelf-label">B</span><div class="flex-demo"><i class="dish tiny">MINI</i><i class="dish wide">🍕🍕🍕</i></div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Livello 15 -->
+        <section class="scene flex-scene elevator" data-level="15" data-i18n-aria="15.aria">
+          <header class="scene-copy">
+            <p class="eyebrow" data-i18n="15.eyebrow"></p>
+            <h1 data-i18n="15.title"></h1>
+            <p class="lead" data-i18n="15.lead"></p>
+          </header>
+          <div class="challenge-set flex-set">
+            <div class="challenge exercise-panel">
+              <fieldset>
+                <legend data-i18n="15.q1"></legend>
+                <div class="challenge-options">
+                  <label class="control choice"><input type="radio" name="fx-dir" id="fx-dir-colrev" data-prop="flex-direction" data-val="column-reverse"><span><code>flex-direction: column-reverse</code></span></label>
+                  <label class="control choice"><input type="radio" name="fx-dir" id="fx-dir-col" data-prop="flex-direction" data-val="column"><span><code>flex-direction: column</code></span></label>
+                  <label class="control choice"><input type="radio" name="fx-dir" id="fx-dir-rowrev" data-prop="flex-direction" data-val="row-reverse"><span><code>flex-direction: row-reverse</code></span></label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend data-i18n="15.q2"></legend>
+                <div class="challenge-options">
+                  <label class="control choice"><input type="radio" name="fx-wrap" id="fx-wrap-wrap" data-prop="flex-wrap" data-val="wrap"><span><code>flex-wrap: wrap</code></span></label>
+                  <label class="control choice"><input type="radio" name="fx-wrap" id="fx-wrap-nowrap" data-prop="flex-wrap" data-val="nowrap"><span><code>flex-wrap: nowrap</code></span></label>
+                  <label class="control choice"><input type="radio" name="fx-wrap" id="fx-wrap-hidden" data-prop="overflow" data-val="hidden"><span><code>overflow: hidden</code></span></label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend data-i18n="15.q3"></legend>
+                <div class="challenge-options">
+                  <label class="control choice"><input type="radio" name="fx-order" id="fx-order-order" data-prop="order" data-val="1" data-target=".exit-floor"><span><code>order: 1</code></span></label>
+                  <label class="control choice"><input type="radio" name="fx-order" id="fx-order-z" data-prop="z-index" data-val="1" data-target=".exit-floor"><span><code>z-index: 1</code></span></label>
+                  <label class="control choice"><input type="radio" name="fx-order" id="fx-order-pos" data-prop="position" data-val="last" data-target=".exit-floor"><span><code>position: last</code></span></label>
+                </div>
+              </fieldset>
+              <div class="challenge-feedback" role="status">
+                <p class="ready" data-i18n="15.ready"></p>
+                <p class="retry" data-i18n="15.retry"></p>
+                <p class="solved"><span data-i18n="15.solved"></span> <span class="exit-instruction" data-i18n="ui.exitNext"></span></p>
+              </div>
+              <div class="exit-console">
+                <label class="control big-button exit-button">
+                  <input type="radio" class="advance" name="capitulo" value="next">
+                  <span class="sr-only" data-i18n="ui.pressExit"></span>
+                  <span class="button-model" aria-hidden="true"><i class="plinth"></i><i class="barrel"></i><i class="cap"></i></span>
+                  <span class="exit-status exit-locked" data-i18n="ui.locked"></span>
+                  <span class="exit-status exit-open" aria-hidden="true" data-i18n="ui.open"></span>
+                </label>
+              </div>
+            </div>
+            <div class="flex-stage" aria-hidden="true">
+              <div class="elevator-panel">
+                <span class="elevator-screen">▲ ▼</span>
+                <div class="flex-demo floor-grid"><i class="chip floor exit-floor" data-i18n="15.exitKey"></i><i class="chip floor">0</i><i class="chip floor">1</i><i class="chip floor">2</i><i class="chip floor">3</i><i class="chip floor">4</i><i class="chip floor">5</i></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Salida abierta -->
+        <section class="scene finale quiet" data-level="out" aria-label="Salida abierta" data-i18n-aria="out.aria">
+          <header class="scene-copy">
+            <p class="eyebrow" data-i18n="out.eyebrow">Sistema restaurado</p>
+            <h1 data-i18n="out.title">Has escapado<span>.</span></h1>
+            <p class="lead" data-i18n="out.lead">Has reparado el HTML y el CSS. La página vuelve a estar en calma.</p>
           </header>
           <div class="product-stage">
             <div class="orbit" aria-hidden="true"></div>
-            <button type="reset" class="big-button blue reset-model" aria-label="Volver al inicio"><span class="button-model" aria-hidden="true"><i class="plinth"></i><i class="barrel"></i><i class="cap"></i></span></button>
+            <button type="button" class="big-button blue reset-model" data-nav="map" aria-label="Volver al mapa" data-i18n-aria="out.back"><span class="button-model" aria-hidden="true"><i class="plinth"></i><i class="barrel"></i><i class="cap"></i></span></button>
           </div>
-          <p class="aside">Pulsa el botón azul para volver al inicio.</p>
+          <p class="aside" data-i18n="out.aside">Pulsa el botón azul para volver al inicio.</p>
         </section>
       </main>
 
       <footer class="game-footer">
-        <div class="progress-track" aria-hidden="true">
-          <i style="--segment:1"></i>
-          <i style="--segment:2"></i>
-          <i style="--segment:3"></i>
-          <i style="--segment:4"></i>
-          <i style="--segment:5"></i>
-          <i style="--segment:6"></i>
-          <i style="--segment:7"></i>
-          <i style="--segment:8"></i>
-          <i style="--segment:9"></i>
-          <i style="--segment:10"></i>
-        </div>
+        <div class="progress-track" id="progress-track" aria-hidden="true"></div>
         <div class="footer-copy">
-          <div class="chapter-name">
-            <span data-step="home">La tentación</span>
-            <span data-step="01">La etiqueta perdida</span>
-            <span data-step="02">El selector de clase</span>
-            <span data-step="03">La caja de listas</span>
-            <span data-step="04">El modelo de caja</span>
-            <span data-step="05">La cuadrícula espacial</span>
-            <span data-step="06">El juicio de la cascada</span>
-            <span data-step="07">El formulario roto</span>
-            <span data-step="08">El parche de CSS</span>
-            <span data-step="09">Los selectores del derrumbe</span>
-            <span data-step="10">El parche final</span>
-            <span data-step="out">Salida abierta</span>
-          </div>
-          <span class="slogan">Un botón. Una regla.</span>
+          <span class="chapter-name" id="chapter-name"></span>
+          <span class="slogan" data-i18n="ui.slogan">Un botón. Una regla.</span>
         </div>
       </footer>
+
+      <!-- Resultado de nivel -->
+      <dialog class="result" id="result-dialog" aria-labelledby="result-title">
+        <p class="eyebrow" id="result-eyebrow"></p>
+        <h2 id="result-title"></h2>
+        <p class="result-stars" id="result-stars" aria-hidden="true"></p>
+        <p class="result-coins" id="result-coins"></p>
+        <p class="result-extra" id="result-extra"></p>
+        <div class="result-actions">
+          <button type="button" class="pill" data-nav="map" data-i18n="ui.map">Mapa</button>
+          <button type="button" class="pill primary" id="result-next" data-i18n="ui.next">Siguiente nivel</button>
+        </div>
+      </dialog>
     </form>
+    <script src="js/i18n.js"></script>
+    <script src="js/levels.js"></script>
+    <script src="js/game.js"></script>
   </body>
 </html>

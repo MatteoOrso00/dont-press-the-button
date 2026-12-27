@@ -1,0 +1,232 @@
+/* Capitolo 3 · Flexbox. Le risposte vengono applicate dal vivo agli elementi .flex-demo
+   da js/game.js (attributi data-prop / data-val delle opzioni). */
+
+/* ---------- Scene e palette ---------- */
+.game[data-scene="11"] [data-level="11"],
+.game[data-scene="12"] [data-level="12"],
+.game[data-scene="13"] [data-level="13"],
+.game[data-scene="14"] [data-level="14"],
+.game[data-scene="15"] [data-level="15"] { display: grid; }
+
+.game[data-scene="11"] { --surface: #1d1330; --text: #fbefff; --secondary: #d6c4e8; --accent: #ff6ec7; --rule: #5e4680; }
+.game[data-scene="12"] { --surface: #2a1414; --text: #fff1e0; --secondary: #e8cdb5; --accent: #ffcf5c; --rule: #6e3b33; }
+.game[data-scene="13"] { --surface: #f3e6d0; --text: #3b2614; --secondary: #6b4f36; --accent: #b0561e; --rule: #c9a982; }
+.game[data-scene="14"] { --surface: #e3f3ec; --text: #173a2e; --secondary: #3c5e51; --accent: #c23a26; --rule: #9cc6b4; }
+.game[data-scene="15"] { --surface: #dfe3e8; --text: #1c2530; --secondary: #4a5663; --accent: #c8102e; --rule: #9aa5b1; }
+
+/* Stato del feedback impostato da JavaScript (classi is-answered / is-solved). */
+.scene.is-answered { --result-ready: none; --result-retry: block; }
+.scene.is-solved {
+  --result-ready: none;
+  --result-retry: none;
+  --result-solved: block;
+  --exit-display: grid;
+  --exit-pointer: auto;
+  --exit-filter: none;
+  --exit-locked: none;
+}
+
+/* ---------- Layout comune ---------- */
+.flex-set { width: min(100%, 62rem); align-items: start; }
+.flex-scene .challenge legend code, .flex-scene .choice code { font-family: var(--mono); }
+.flex-stage {
+  display: grid;
+  gap: 1rem;
+  align-content: center;
+  min-height: 100%;
+  min-width: 0;
+}
+.flex-demo { transition: all .45s var(--ease); }
+.flex-demo > * { transition: all .45s var(--ease); }
+
+/* Gettone rotondo con i colori della skin in uso. */
+.chip {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.6rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, var(--skin-top-light, #ff5947), var(--skin-top-mid, #f33327) 55%, var(--skin-top-low, #a80b09));
+  box-shadow: 0 .22rem 0 var(--skin-edge-low, #600404), inset 0 1px 1px #fff8;
+  color: #fff;
+  font: 800 .85rem/1 var(--mono);
+  font-style: normal;
+  text-shadow: 0 1px 1px #0006;
+}
+.shelf-label {
+  position: absolute;
+  top: -.55rem;
+  left: -.35rem;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 1.4rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--text);
+  color: var(--surface);
+  font: 800 .7rem/1 var(--mono);
+}
+
+/* ---------- 3-1 · La fila indiana ---------- */
+.queue .flex-stage { justify-items: center; }
+.club-door {
+  padding: .55rem 1.2rem;
+  border: 2px solid var(--accent);
+  border-radius: .5rem;
+  color: var(--accent);
+  font: 800 1rem/1 var(--mono);
+  letter-spacing: .25em;
+  text-shadow: 0 0 .6rem var(--accent);
+  box-shadow: 0 0 1.2rem #ff6ec755, inset 0 0 .8rem #ff6ec744;
+  animation: neon-flicker 4s infinite;
+}
+@keyframes neon-flicker { 0%, 92%, 100% { opacity: 1; } 94% { opacity: .4; } 96% { opacity: .9; } 97% { opacity: .5; } }
+.queue-line {
+  width: min(100%, 22rem);
+  padding: 1rem;
+  border: 1px dashed var(--rule);
+  border-radius: 1rem;
+}
+.queue-line .big-button { --button-size: 4.6rem; }
+.velvet-rope {
+  width: min(100%, 22rem);
+  height: .55rem;
+  border-radius: 1rem;
+  background: repeating-linear-gradient(90deg, #b3125f 0 .7rem, #e0287f .7rem 1.4rem);
+  box-shadow: 0 .2rem 0 #0006;
+}
+
+/* ---------- 3-2 · Il bottone timido ---------- */
+.spot-stage {
+  position: relative;
+  height: clamp(14rem, 34vh, 19rem);
+  border-radius: 1rem;
+  background: linear-gradient(#170909, #3a1a14);
+  box-shadow: inset 0 -2.2rem 0 #4a231b, inset 0 0 0 1px var(--rule);
+  overflow: hidden;
+}
+.spot-stage::before, .spot-stage::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 16%;
+  height: 100%;
+  background: repeating-linear-gradient(90deg, #8e1b1b 0 .5rem, #6a1010 .5rem 1rem);
+  z-index: 2;
+}
+.spot-stage::before { left: 0; border-radius: 0 0 2rem 0; }
+.spot-stage::after { right: 0; border-radius: 0 0 0 2rem; }
+.spotlight {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 9.5rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(#fff6d0cc, #ffe7a033 60%, transparent 70%);
+  transform: translate(-50%, -50%);
+}
+.shy-box { position: absolute; inset: 0; display: flex; align-items: flex-start; padding: .9rem 17%; z-index: 1; }
+.shy-box .big-button { --button-size: 5.6rem; }
+.shy:not(.is-solved) .shy-box .big-button { animation: shiver .18s infinite alternate; }
+@keyframes shiver { to { translate: 1.5px 0; } }
+
+/* ---------- 3-3 · La mensola ---------- */
+.shelf-row {
+  position: relative;
+  padding: .7rem 1rem .8rem;
+  border-bottom: .55rem solid #8b5a2b;
+  border-radius: .2rem;
+  background: linear-gradient(#0000 70%, #0000000d);
+  box-shadow: 0 .5rem 0 -.2rem #5e3b1a;
+}
+.shelf-row .flex-demo { position: relative; display: flex; gap: .35rem; }
+.ghost-row { position: absolute; inset: .7rem 1rem .8rem; display: flex; gap: .35rem; }
+.ghost {
+  width: 2.6rem;
+  aspect-ratio: 1;
+  border: 2px dashed var(--secondary);
+  border-radius: 50%;
+  opacity: .55;
+}
+
+/* ---------- 3-4 · Il buffet ---------- */
+.table-row {
+  position: relative;
+  padding: .8rem;
+  border-radius: .8rem;
+  background: repeating-conic-gradient(#fff 0 25%, #f6d8d2 0 50%) 0 0 / 1.6rem 1.6rem;
+  box-shadow: inset 0 0 0 2px var(--rule);
+}
+.table-row .flex-demo { display: flex; gap: .5rem; }
+.dish {
+  display: grid;
+  place-items: center;
+  width: 4.2rem;
+  height: 2.8rem;
+  border-radius: 1.4rem;
+  background: #fff;
+  box-shadow: 0 0 0 3px var(--skin-top-mid, #f33327), 0 .25rem 0 3px var(--skin-edge-low, #600404);
+  font-style: normal;
+  font-size: 1.2rem;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.dish.tiny { width: 6rem; font: 800 .8rem/1 var(--mono); color: var(--text); }
+.dish.wide { width: 200%; }
+
+/* ---------- 3-5 · L'ascensore ---------- */
+.elevator .flex-stage { justify-items: center; }
+.elevator-panel {
+  display: grid;
+  justify-items: center;
+  gap: .9rem;
+  padding: 1rem 1.2rem 1.4rem;
+  border-radius: .9rem;
+  background: linear-gradient(135deg, #f4f6f8, #aeb7c1 55%, #e5e9ee);
+  box-shadow: inset 0 0 0 1px #fff9, 0 .6rem 1.4rem #1c253033;
+}
+.elevator-screen {
+  padding: .3rem .8rem;
+  border-radius: .3rem;
+  background: #111;
+  color: #ff4d3d;
+  font: 800 .8rem/1 var(--mono);
+  letter-spacing: .3em;
+}
+.floor-grid {
+  display: flex;
+  align-items: flex-start;
+  align-content: flex-start;
+  gap: .45rem;
+  width: calc(2 * 2.6rem + .45rem);
+  height: calc(4 * 2.6rem + 3 * .45rem);
+}
+.exit-floor { font-size: .55rem; letter-spacing: .02em; }
+
+@media (max-width: 38rem) {
+  .flex-set { grid-template-columns: minmax(0, 1fr); }
+  .flex-stage { order: -1; }
+}
+
+/* ---------- Skin Gelatina (premio del capitolo 3) ---------- */
+[data-skin="jelly"] {
+  --skin-top-light: #c9fbffd9;
+  --skin-top-mid: #4fd8e8c4;
+  --skin-top-low: #1279a1d0;
+  --skin-edge-light: #2ab3cccc;
+  --skin-edge-low: #0b4f6bd9;
+}
+[data-skin="jelly"] .big-button:not(.blue) .cap { backdrop-filter: blur(2px); }
+[data-skin="jelly"] .big-button:not(.blue):hover .cap,
+[data-skin="jelly"] .big-button:not(.blue):active .cap { animation: jelly .7s var(--ease); }
+[data-skin="jelly"] .chip:hover { animation: jelly .7s var(--ease); }
+@keyframes jelly {
+  0% { scale: 1 1; }
+  25% { scale: 1.12 .86; }
+  45% { scale: .92 1.1; }
+  65% { scale: 1.05 .96; }
+  85% { scale: .98 1.02; }
+  100% { scale: 1 1; }
+}

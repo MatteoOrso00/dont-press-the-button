@@ -95,7 +95,6 @@ legend { padding: 0; }
   color: var(--secondary);
 }
 .level-counter b { color: var(--text); font-weight: 800; }
-[data-step] { display: none; }
 .reset {
   display: inline-flex;
   align-items: center;
@@ -109,12 +108,10 @@ legend { padding: 0; }
 .reset span:first-child { font-size: 1.28rem; line-height: 1; }
 .reset:hover { color: var(--accent); }
 .game-footer { padding-block: .9rem 1.15rem; }
-.progress-track { display: grid; grid-template-columns: repeat(10, 1fr); gap: clamp(.15rem, .5vw, .44rem); }
-.progress-track i {
-  height: 3px;
-  background: var(--rule);
-  background: color-mix(in srgb, var(--accent) clamp(0%, calc((var(--step) - var(--segment) + 1) * 100%), 100%), var(--rule));
-}
+.progress-track { display: grid; grid-template-columns: repeat(var(--segments, 10), 1fr); gap: clamp(.15rem, .5vw, .44rem); min-height: 3px; }
+.progress-track i { height: 3px; background: var(--rule); transition: background .3s; }
+.progress-track i.filled { background: var(--accent); }
+.progress-track i.current { background: var(--text); }
 .footer-copy { display: flex; justify-content: space-between; gap: .75rem; margin-top: .85rem; color: var(--secondary); }
 .chapter-name { color: var(--text); font-weight: 750; }
 .slogan { text-align: right; }
@@ -192,11 +189,12 @@ h1 {
 
 /* El pulsador se dibuja por capas: placa de montaje, cuerpo, tapa y cara. */
 .big-button {
-  --top-light: #ff5947;
-  --top-mid: #f33327;
-  --top-low: #a80b09;
-  --edge-light: #d81815;
-  --edge-low: #600404;
+  /* Le skin del negozio sovrascrivono le variabili --skin-* (vedi css/game.css). */
+  --top-light: var(--skin-top-light, #ff5947);
+  --top-mid: var(--skin-top-mid, #f33327);
+  --top-low: var(--skin-top-low, #a80b09);
+  --edge-light: var(--skin-edge-light, #d81815);
+  --edge-low: var(--skin-edge-low, #600404);
   display: block;
   width: var(--button-size);
   aspect-ratio: 1.62;
