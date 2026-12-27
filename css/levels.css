@@ -1,74 +1,53 @@
 /* El progreso cuenta las pruebas superadas. Cada radio abre una escena. */
-.game:not(:has(.advance:checked)) [data-level="home"] { display: grid; }
-.game:not(:has(.advance:checked)) [data-step="home"] { display: inline; }
+.game[data-scene="home"] [data-level="home"] { display: grid; }
+.game[data-scene="map"] [data-level="map"] { display: grid; }
+.game[data-scene="shop"] [data-level="shop"] { display: grid; }
 
-.game:has(.advance[value="01"]:checked) { --step: 0; }
-.game:has(.advance[value="01"]:checked) [data-level="01"] { display: grid; }
-.game:has(.advance[value="01"]:checked) [data-step="01"] { display: inline; }
+.game[data-scene="01"] [data-level="01"] { display: grid; }
 
-.game:has(.advance[value="02"]:checked) { --step: 1; }
-.game:has(.advance[value="02"]:checked) [data-level="02"] { display: grid; }
-.game:has(.advance[value="02"]:checked) [data-step="02"] { display: inline; }
+.game[data-scene="02"] [data-level="02"] { display: grid; }
 
-.game:has(.advance[value="03"]:checked) { --step: 2; }
-.game:has(.advance[value="03"]:checked) [data-level="03"] { display: grid; }
-.game:has(.advance[value="03"]:checked) [data-step="03"] { display: inline; }
+.game[data-scene="03"] [data-level="03"] { display: grid; }
 
-.game:has(.advance[value="04"]:checked) { --step: 3; }
-.game:has(.advance[value="04"]:checked) [data-level="04"] { display: grid; }
-.game:has(.advance[value="04"]:checked) [data-step="04"] { display: inline; }
+.game[data-scene="04"] [data-level="04"] { display: grid; }
 
-.game:has(.advance[value="05"]:checked) { --step: 4; }
-.game:has(.advance[value="05"]:checked) [data-level="05"] { display: grid; }
-.game:has(.advance[value="05"]:checked) [data-step="05"] { display: inline; }
+.game[data-scene="05"] [data-level="05"] { display: grid; }
 
-.game:has(.advance[value="06"]:checked) { --step: 5; }
-.game:has(.advance[value="06"]:checked) [data-level="06"] { display: grid; }
-.game:has(.advance[value="06"]:checked) [data-step="06"] { display: inline; }
+.game[data-scene="06"] [data-level="06"] { display: grid; }
 
-.game:has(.advance[value="07"]:checked) { --step: 6; }
-.game:has(.advance[value="07"]:checked) [data-level="07"] { display: grid; }
-.game:has(.advance[value="07"]:checked) [data-step="07"] { display: inline; }
+.game[data-scene="07"] [data-level="07"] { display: grid; }
 
-.game:has(.advance[value="08"]:checked) { --step: 7; }
-.game:has(.advance[value="08"]:checked) [data-level="08"] { display: grid; }
-.game:has(.advance[value="08"]:checked) [data-step="08"] { display: inline; }
+.game[data-scene="08"] [data-level="08"] { display: grid; }
 
-.game:has(.advance[value="09"]:checked) { --step: 8; }
-.game:has(.advance[value="09"]:checked) [data-level="09"] { display: grid; }
-.game:has(.advance[value="09"]:checked) [data-step="09"] { display: inline; }
+.game[data-scene="09"] [data-level="09"] { display: grid; }
 
-.game:has(.advance[value="10"]:checked) { --step: 9; }
-.game:has(.advance[value="10"]:checked) [data-level="10"] { display: grid; }
-.game:has(.advance[value="10"]:checked) [data-step="10"] { display: inline; }
+.game[data-scene="10"] [data-level="10"] { display: grid; }
 
-.game:has(.advance[value="out"]:checked) { --step: 10; }
-.game:has(.advance[value="out"]:checked) [data-level="out"] { display: grid; }
-.game:has(.advance[value="out"]:checked) [data-step="out"] { display: inline; }
+.game[data-scene="out"] [data-level="out"] { display: grid; }
 
 /* Paletas de los decorados que recorre la historia. */
 
-.game:has(.advance[value="01"]:checked) { --surface: #ffeade; --rule: #e5baa8; --accent: #a42615; }
+.game[data-scene="01"] { --surface: #ffeade; --rule: #e5baa8; --accent: #a42615; }
 
-.game:has(.advance[value="02"]:checked) { --surface: #ffdf79; --text: #281511; --secondary: #553825; --accent: #992510; --rule: #ae763f; }
+.game[data-scene="02"] { --surface: #ffdf79; --text: #281511; --secondary: #553825; --accent: #992510; --rule: #ae763f; }
 
-.game:has(.advance[value="03"]:checked) { --surface: #232d36; --text: #f4f1e8; --secondary: #d4dbe0; --accent: #ffd174; --rule: #606c77; }
+.game[data-scene="03"] { --surface: #232d36; --text: #f4f1e8; --secondary: #d4dbe0; --accent: #ffd174; --rule: #606c77; }
 
-.game:has(.advance[value="04"]:checked) { --surface: #e4e7d6; --text: #203c2a; --secondary: #445842; --accent: #396343; --rule: #93a88b; }
+.game[data-scene="04"] { --surface: #e4e7d6; --text: #203c2a; --secondary: #445842; --accent: #396343; --rule: #93a88b; }
 
-.game:has(.advance[value="05"]:checked) { --surface: #242339; --text: #f7efff; --secondary: #d7c9eb; --accent: #c9bcff; --rule: #77678d; }
+.game[data-scene="05"] { --surface: #242339; --text: #f7efff; --secondary: #d7c9eb; --accent: #c9bcff; --rule: #77678d; }
 
-.game:has(.advance[value="06"]:checked) { --surface: #ede0ca; --text: #49281d; --secondary: #654536; --accent: #853f27; --rule: #a78365; }
+.game[data-scene="06"] { --surface: #ede0ca; --text: #49281d; --secondary: #654536; --accent: #853f27; --rule: #a78365; }
 
-.game:has(.advance[value="07"]:checked) { --surface: #e3e4d2; --text: #263327; --secondary: #455448; --accent: #376038; --rule: #99a090; }
+.game[data-scene="07"] { --surface: #e3e4d2; --text: #263327; --secondary: #455448; --accent: #376038; --rule: #99a090; }
 
-.game:has(.advance[value="08"]:checked) { --surface: #f1e9fc; --text: #392467; --secondary: #48375d; --accent: #6927a1; --rule: #a891bf; }
+.game[data-scene="08"] { --surface: #f1e9fc; --text: #392467; --secondary: #48375d; --accent: #6927a1; --rule: #a891bf; }
 
-.game:has(.advance[value="09"]:checked) { --surface: #272020; --text: #fff2db; --secondary: #fbdbc6; --accent: #fd9673; --rule: #866255; }
+.game[data-scene="09"] { --surface: #272020; --text: #fff2db; --secondary: #fbdbc6; --accent: #fd9673; --rule: #866255; }
 
-.game:has(.advance[value="10"]:checked) { --surface: #152b75; --text: #f0f3ff; --secondary: #d0dcff; --accent: #ffdf89; --rule: #8297d9; }
+.game[data-scene="10"] { --surface: #152b75; --text: #f0f3ff; --secondary: #d0dcff; --accent: #ffdf89; --rule: #8297d9; }
 
-.game:has(.advance[value="out"]:checked) { --accent: #2159ad; }
+.game[data-scene="out"] { --accent: #2159ad; }
 
 
 /* La pista de corrección aparece cuando se han contestado todas las filas. */

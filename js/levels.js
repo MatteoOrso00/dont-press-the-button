@@ -1,0 +1,64 @@
+/* Dati del gioco: capitoli, livelli, risposte corrette e skin del bottone.
+   Per aggiungere un livello: crea la sua <section data-level="ID"> in index.html,
+   aggiungi qui l'ID nel capitolo con le sue risposte e i testi in js/i18n.js. */
+
+window.GAME_DATA = {
+  // Monete per livello: stelle × COINS_PER_STAR. Bonus extra al completamento di un capitolo.
+  COINS_PER_STAR: 5,
+  CHAPTER_BONUS: 25,
+
+  chapters: [
+    {
+      id: "c1",
+      levels: ["01", "02", "03", "04", "05"],
+      reward: "gold",
+    },
+    {
+      id: "c2",
+      levels: ["06", "07", "08", "09", "10"],
+      reward: "neon",
+    },
+    {
+      id: "c3",
+      levels: ["11", "12", "13", "14", "15"],
+      reward: "jelly",
+    },
+    // Capitoli in arrivo: visibili sulla mappa ma non ancora giocabili.
+    { id: "c4", levels: [], comingSoon: true },
+    { id: "c5", levels: [], comingSoon: true },
+    { id: "c6", levels: [], comingSoon: true },
+  ],
+
+  // Per ogni livello: gli ID degli input che devono essere selezionati
+  // e i nomi dei gruppi di risposte (uno per domanda).
+  levels: {
+    "01": { answers: ["tag-h1"], groups: ["etiqueta"] },
+    "02": { answers: ["selector-dot"], groups: ["selector"] },
+    "03": { answers: ["list-ul", "item-li"], groups: ["lista-padre", "lista-hijo"] },
+    "04": { answers: ["width-130", "model-border"], groups: ["ancho", "modelo"] },
+    "05": { answers: ["layout-grid", "grid-small-two", "grid-wide-four"], groups: ["modo-grid", "columnas-base", "columnas-wide"] },
+    "06": { answers: ["cascade-purple", "cascade-new-blue"], groups: ["cascada-primera", "cascada-segunda"] },
+    "07": { answers: ["form-label-for", "form-field-id", "form-type-button"], groups: ["atributo-etiqueta", "atributo-campo", "tipo-boton"] },
+    "08": { answers: ["css-round", "css-center"], groups: ["forma", "alineacion"] },
+    "09": { answers: ["scope-child"], groups: ["selector-hijo"] },
+    "10": { answers: ["patch-aria", "patch-focus"], groups: ["parche-nombre", "parche-foco"] },
+    // Capitolo 3 · Flexbox
+    "11": { answers: ["fx-display-flex", "fx-gap-gap"], groups: ["fx-display", "fx-gap"] },
+    "12": { answers: ["fx-main-justify", "fx-cross-align"], groups: ["fx-main", "fx-cross"] },
+    "13": { answers: ["fx-a-between", "fx-b-evenly"], groups: ["fx-shelf-a", "fx-shelf-b"] },
+    "14": { answers: ["fx-grow-grow", "fx-shrink-zero"], groups: ["fx-grow", "fx-shrink"] },
+    "15": { answers: ["fx-dir-colrev", "fx-wrap-wrap", "fx-order-order"], groups: ["fx-dir", "fx-wrap", "fx-order"] },
+  },
+
+  // Skin del bottone. price: costo in monete; reward: si sblocca solo completando quel capitolo.
+  skins: [
+    { id: "red", price: 0 },
+    { id: "mint", price: 30 },
+    { id: "ocean", price: 45 },
+    { id: "candy", price: 60 },
+    { id: "void", price: 90 },
+    { id: "gold", reward: "c1" },
+    { id: "neon", reward: "c2" },
+    { id: "jelly", reward: "c3" },
+  ],
+};
