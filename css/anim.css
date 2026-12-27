@@ -1,0 +1,311 @@
+/* Capitolo 4 · Animazioni. Come nel capitolo Flexbox, le risposte vengono applicate dal vivo
+   all'elemento .flex-demo di ogni scena (data-prop / data-val in index.html). */
+
+/* ---------- Scene e palette ---------- */
+.game[data-scene="16"] [data-level="16"],
+.game[data-scene="17"] [data-level="17"],
+.game[data-scene="18"] [data-level="18"],
+.game[data-scene="19"] [data-level="19"],
+.game[data-scene="20"] [data-level="20"] { display: grid; }
+
+.game[data-scene="16"] { --surface: #141a33; --text: #eef1ff; --secondary: #b9c0e6; --accent: #ffd25e; --rule: #3a4473; }
+.game[data-scene="17"] { --surface: #e9ecef; --text: #1d232a; --secondary: #4d5864; --accent: #c8006c; --rule: #a9b2bc; }
+.game[data-scene="18"] { --surface: #eef4e4; --text: #1f2a12; --secondary: #4b5a3a; --accent: #c42c27; --rule: #b5c69c; }
+.game[data-scene="19"] { --surface: #2b1238; --text: #fdeeff; --secondary: #dcc2ea; --accent: #b9ff66; --rule: #61377a; }
+.game[data-scene="20"] { --surface: #fff1e3; --text: #3a1d12; --secondary: #6e4636; --accent: #c93a1f; --rule: #e3b799; }
+
+/* Le scene di questo capitolo controllano da sole il proprio movimento. */
+.anim-scene .flex-demo,
+.anim-scene .flex-demo > * { transition: none; }
+.anim-stage { position: relative; }
+.anim-stage > div {
+  position: relative;
+  height: clamp(15rem, 38vh, 20rem);
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px var(--rule), 0 14px 30px -20px #0006;
+}
+
+/* ---------- 4-1 · Il dormiglione ---------- */
+.night-room {
+  background:
+    radial-gradient(1.5px 1.5px at 18% 22%, #fff 60%, transparent),
+    radial-gradient(1px 1px at 42% 12%, #fffc 60%, transparent),
+    radial-gradient(1.5px 1.5px at 66% 30%, #fff 60%, transparent),
+    radial-gradient(1px 1px at 30% 40%, #fff9 60%, transparent),
+    linear-gradient(#0c1027, #222b55);
+}
+.moon {
+  position: absolute;
+  top: 1.1rem;
+  right: 1.4rem;
+  width: 2.6rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: inset -.7rem .2rem 0 #ffe9a8;
+}
+.zzz {
+  position: absolute;
+  left: 58%;
+  bottom: 52%;
+  color: #c9d1ff;
+  font: 800 1.2rem/1 var(--mono);
+  font-style: normal;
+  opacity: 0;
+  animation: zzz 3s ease-out infinite;
+}
+.zzz:nth-of-type(3) { animation-delay: 1s; font-size: 1rem; }
+.zzz:nth-of-type(4) { animation-delay: 2s; font-size: .8rem; }
+@keyframes zzz {
+  0% { opacity: 0; translate: 0 0; }
+  20% { opacity: 1; }
+  100% { opacity: 0; translate: 1.6rem -3.5rem; }
+}
+.is-solved .zzz { display: none; }
+.keyframes-note {
+  position: absolute;
+  top: .9rem;
+  left: .9rem;
+  margin: 0;
+  padding: .55rem .7rem;
+  border-radius: .5rem;
+  background: #ffffff12;
+  border: 1px solid #ffffff26;
+  color: #dfe4ff;
+  font: 600 .68rem/1.45 var(--mono);
+  text-align: left;
+  white-space: pre;
+}
+.bed {
+  position: absolute;
+  left: 18%;
+  right: 18%;
+  bottom: 1rem;
+  height: 2.4rem;
+  border-radius: .8rem .8rem .3rem .3rem;
+  background: linear-gradient(#6d7fd6, #4a5aa8);
+  box-shadow: 0 .5rem 0 #2c3670, inset 0 .35rem 0 #ffffff2e;
+}
+.sleepy {
+  position: absolute;
+  left: 50%;
+  bottom: 2.5rem;
+  z-index: 1;
+  margin-left: -3.1rem;
+  animation-iteration-count: infinite;
+  animation-timing-function: ease-in-out;
+}
+.sleepy .big-button { --button-size: 6.2rem; }
+/* Occhi chiusi finché il bottone dorme. */
+.sleeper:not(.is-solved) .sleepy .face b { height: .12em; translate: 0 .25em; border-radius: 1em; }
+@keyframes wake {
+  50% { translate: 0 -30%; }
+}
+
+/* ---------- 4-2 · La porta scorrevole ---------- */
+.metro-car {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: .8rem;
+  padding: .9rem 1.1rem 1.1rem;
+  background: linear-gradient(#f6f7f8, #d7dce1);
+}
+.metro-line {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin: 0;
+  padding: .45rem .6rem;
+  border-radius: .45rem;
+  background: #1d232a;
+  color: #fff;
+  font: 700 .72rem/1 var(--mono);
+  letter-spacing: .04em;
+}
+.metro-line b {
+  display: grid;
+  place-items: center;
+  width: 1.7rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--accent);
+}
+.metro-frame {
+  position: relative;
+  border-radius: .7rem .7rem .3rem .3rem;
+  background: #2b3138;
+  box-shadow: inset 0 0 0 .4rem #8b949e, inset 0 0 0 .55rem #5c646d;
+  overflow: hidden;
+}
+.metro-inside {
+  position: absolute;
+  inset: .55rem;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(#fff7d6, #f2dc8c);
+}
+.metro-inside .big-button { --button-size: 5.4rem; }
+.doors { position: absolute; inset: .55rem; display: flex; }
+.doors .door {
+  flex: 1;
+  background:
+    linear-gradient(#bfe6ff55, #bfe6ff22) 50% 18% / 58% 34% no-repeat,
+    linear-gradient(90deg, #aeb6bf, #c9d0d6 45%, #9ea7b0);
+  transition-property: inherit;
+  transition-duration: inherit;
+  transition-delay: inherit;
+  transition-timing-function: cubic-bezier(.65, 0, .35, 1);
+}
+.door-l { box-shadow: inset -2px 0 0 #6f7882; }
+.door-r { box-shadow: inset 2px 0 0 #6f7882; }
+.doors.tick .door-l { transform: translateX(-100%); }
+.doors.tick .door-r { transform: translateX(100%); }
+
+/* ---------- 4-3 · Gran premio ---------- */
+.race-track {
+  display: grid;
+  align-content: center;
+  gap: .9rem;
+  padding: 1rem 1.1rem;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 2.2rem, #ffffff14 2.2rem 4.4rem),
+    linear-gradient(#3a3f45, #2c3035);
+}
+.finish-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: 1.1rem;
+  width: .9rem;
+  background: repeating-conic-gradient(#fff 0 25%, #111 0 50%) 0 0 / .9rem .9rem;
+  opacity: .9;
+}
+.lane {
+  position: relative;
+  height: 3.6rem;
+  border-bottom: 2px dashed #ffffff40;
+  container-type: inline-size;
+}
+.racer, .ghost-racer { position: absolute; left: 0; top: .4rem; }
+.racer { animation: race 1.8s linear .3s 1 both; }
+.ghost-racer { opacity: .4; animation: race 1.8s ease-out .3s infinite both; }
+.race-track .chip { width: 2.8rem; box-shadow: 0 .22rem 0 var(--skin-edge-low, #600404), 0 .4rem .8rem #0007, inset 0 1px 1px #fff8; }
+.ghost-lane .chip { filter: grayscale(1) brightness(1.6); }
+.race-caption {
+  margin: 0;
+  color: #ffffffb3;
+  font: 650 .68rem/1.3 var(--mono);
+  letter-spacing: .04em;
+}
+@keyframes race {
+  from { translate: 0 0; }
+  to { translate: calc(100cqw - 2.8rem - 1.4rem) 0; }
+}
+
+/* ---------- 4-4 · L'ipnotista ---------- */
+.hypno-room { background: #1d0b27; }
+.spiral {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 34rem;
+  aspect-ratio: 1;
+  margin: -17rem 0 0 -17rem;
+  border-radius: 50%;
+  background: repeating-conic-gradient(#4b1f63 0 15deg, #2b1238 15deg 30deg);
+  mask: radial-gradient(closest-side, #000 20%, transparent 75%);
+  animation: rays-spin 18s linear infinite;
+}
+.pendulum {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  width: 5.6rem;
+  margin-left: -2.8rem;
+  animation: swing 1.3s ease-in-out infinite;
+}
+.string { display: block; width: 2px; height: 7.5rem; background: linear-gradient(#d7b56d, #f6e2a8); }
+.pendulum .big-button { --button-size: 5.6rem; margin-top: -.4rem; }
+@keyframes swing {
+  from { rotate: -28deg; }
+  to { rotate: 28deg; }
+}
+
+/* ---------- 4-5 · La giostra ---------- */
+.fair { background: linear-gradient(#ffe3c2, #ffd3a1); }
+.canopy {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2.6rem;
+  background:
+    radial-gradient(circle at 50% 0, transparent 1.3rem, #fff1e3 1.35rem) 0 100% / 2.6rem 1.3rem repeat-x,
+    repeating-linear-gradient(90deg, #d8402a 0 2.6rem, #fff6ea 2.6rem 5.2rem);
+  -webkit-mask: linear-gradient(#000 0 0);
+}
+.ride-floor {
+  position: absolute;
+  left: 50%;
+  bottom: -3.2rem;
+  width: 17rem;
+  aspect-ratio: 1;
+  margin-left: -8.5rem;
+}
+.ride {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #7a3b24 0 1.4rem, transparent 1.45rem),
+    repeating-conic-gradient(#f0a35e 0 22.5deg, #f7c48d 22.5deg 45deg);
+  box-shadow: 0 0 0 .5rem #b65a2e, 0 1rem 1.6rem #6e3b2455;
+  animation: spin 5s linear infinite;
+}
+.seat {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  display: grid;
+  place-items: center;
+  width: 3.6rem;
+  height: 3.6rem;
+  margin: -1.8rem;
+  transform: rotate(var(--a)) translateY(-6rem) rotate(calc(-1 * var(--a)));
+}
+.seat:nth-child(1) { --a: 0deg; }
+.seat:nth-child(2) { --a: 90deg; }
+.seat:nth-child(3) { --a: 180deg; }
+.seat:nth-child(4) { --a: 270deg; }
+/* I passeggeri girano al contrario, così restano dritti. */
+.seat > * { animation: spin 5s linear infinite reverse; animation-play-state: inherit; }
+.seat { animation-play-state: inherit; }
+.seat-exit .big-button { --button-size: 3.6rem; }
+.ride-pole {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1rem;
+  height: 1rem;
+  margin: -.5rem;
+  border-radius: 50%;
+  background: #fff1e3;
+  box-shadow: 0 0 0 .25rem #7a3b24;
+}
+@keyframes spin { to { rotate: 1turn; } }
+
+/* ---------- Skin Prisma (premio del capitolo 4) ---------- */
+[data-skin="prism"] {
+  --skin-top-light: #ffd1f4;
+  --skin-top-mid: #ff4fd8;
+  --skin-top-low: #7b2cff;
+  --skin-edge-light: #9b5cff;
+  --skin-edge-low: #3a0f7a;
+}
+[data-skin="prism"] .big-button:not(.blue) .cap,
+[data-skin="prism"] .chip,
+.reward-chip[data-skin="prism"] { animation: prism 6s linear infinite; }
+@keyframes prism { to { filter: hue-rotate(1turn); } }
+
+@media (max-width: 38rem) {
+  .anim-stage > div { height: 15rem; }
+  .keyframes-note { font-size: .6rem; }
+}

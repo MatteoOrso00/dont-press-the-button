@@ -24,7 +24,11 @@ window.GAME_DATA = {
       reward: "jelly",
     },
     // Capitoli in arrivo: visibili sulla mappa ma non ancora giocabili.
-    { id: "c4", levels: [], comingSoon: true },
+    {
+      id: "c4",
+      levels: ["16", "17", "18", "19", "20"],
+      reward: "prism",
+    },
     { id: "c5", levels: [], comingSoon: true },
     { id: "c6", levels: [], comingSoon: true },
   ],
@@ -48,6 +52,12 @@ window.GAME_DATA = {
     "13": { answers: ["fx-a-between", "fx-b-evenly"], groups: ["fx-shelf-a", "fx-shelf-b"] },
     "14": { answers: ["fx-grow-grow", "fx-shrink-zero"], groups: ["fx-grow", "fx-shrink"] },
     "15": { answers: ["fx-dir-colrev", "fx-wrap-wrap", "fx-order-order"], groups: ["fx-dir", "fx-wrap", "fx-order"] },
+    // Capitolo 4 · Animazioni
+    "16": { answers: ["an-name-name", "an-dur-dur"], groups: ["an-name", "an-dur"] },
+    "17": { answers: ["tr-prop-transform", "tr-dur-dur"], groups: ["tr-prop", "tr-dur"] },
+    "18": { answers: ["rc-ease-out", "rc-loop-inf"], groups: ["rc-ease", "rc-loop"] },
+    "19": { answers: ["pd-origin-top", "pd-dir-alt"], groups: ["pd-origin", "pd-dir"] },
+    "20": { answers: ["gr-stop-paused", "gr-media-reduce"], groups: ["gr-stop", "gr-media"] },
   },
 
   // Skin del bottone. price: costo in monete; reward: si sblocca solo completando quel capitolo.
@@ -60,5 +70,6 @@ window.GAME_DATA = {
     { id: "gold", reward: "c1" },
     { id: "neon", reward: "c2" },
     { id: "jelly", reward: "c3" },
+    { id: "prism", reward: "c4" },
   ],
 };

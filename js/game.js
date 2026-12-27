@@ -143,7 +143,7 @@
     };
     // Cambio di scena: la nuova stanza si apre a cerchio dal punto premuto.
     const animate = opts.animate !== false && target !== scene && document.startViewTransition && !reduceMotion();
-    if (animate) document.startViewTransition(apply);
+    if (animate) document.startViewTransition(apply).ready.catch(() => {});
     else apply();
   }
 
@@ -462,6 +462,12 @@
   }
 
   /* ---------- Avvio ---------- */
+  // Elementi con data-tick cambiano stato a ritmo (es. le porte del livello 4-2).
+  setInterval(() => {
+    const sec = section(scene);
+    if (sec) sec.querySelectorAll("[data-tick]").forEach((el) => el.classList.toggle("tick"));
+  }, 1700);
+
   document.querySelectorAll(".exit-button").forEach((b) =>
     b.insertAdjacentHTML("beforeend", '<span class="cover" aria-hidden="true"><i class="hinge"></i></span>'));
   document.body.insertAdjacentHTML("beforeend", '<div class="alarm-light" aria-hidden="true"></div>');

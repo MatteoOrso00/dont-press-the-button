@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="css/animations.css">
     <link rel="stylesheet" href="css/game.css">
     <link rel="stylesheet" href="css/flexbox.css">
+    <link rel="stylesheet" href="css/anim.css">
     <link rel="stylesheet" href="css/motion.css">
   </head>
   <body>
@@ -797,6 +798,265 @@ button  { color: green; }
               <div class="elevator-panel">
                 <span class="elevator-screen">▲ ▼</span>
                 <div class="flex-demo floor-grid"><i class="chip floor exit-floor" data-i18n="15.exitKey"></i><i class="chip floor">0</i><i class="chip floor">1</i><i class="chip floor">2</i><i class="chip floor">3</i><i class="chip floor">4</i><i class="chip floor">5</i></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Livello 16 -->
+        <section class="scene flex-scene anim-scene sleeper" data-level="16" data-i18n-aria="16.aria">
+          <header class="scene-copy">
+            <p class="eyebrow" data-i18n="16.eyebrow"></p>
+            <h1 data-i18n="16.title"></h1>
+            <p class="lead" data-i18n="16.lead"></p>
+          </header>
+          <div class="challenge-set flex-set">
+            <div class="challenge exercise-panel">
+              <fieldset>
+                <legend data-i18n="16.q1"></legend>
+                <div class="challenge-options">
+                  <label class="control choice"><input type="radio" name="an-name" id="an-name-trans" data-prop="transition-property" data-val="wake"><span><code>transition-property: wake</code></span></label>
+                  <label class="control choice"><input type="radio" name="an-name" id="an-name-name" data-prop="animation-name" data-val="wake"><span><code>animation-name: wake</code></span></label>
+                  <label class="control choice"><input type="radio" name="an-name" id="an-name-key"><span><code>keyframes: wake</code></span></label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend data-i18n="16.q2"></legend>
+                <div class="challenge-options">
+                  <label class="control choice"><input type="radio" name="an-dur" id="an-dur-unit" data-prop="animation-duration" data-val="1"><span><code>animation-duration: 1</code></span></label>
+                  <label class="control choice"><input type="radio" name="an-dur" id="an-dur-delay" data-prop="animation-delay" data-val="1s"><span><code>animation-delay: 1s</code></span></label>
+                  <label class="control choice"><input type="radio" name="an-dur" id="an-dur-dur" data-prop="animation-duration" data-val="1s"><span><code>animation-duration: 1s</code></span></label>
+                </div>
+              </fieldset>
+              <div class="challenge-feedback" role="status">
+                <p class="ready" data-i18n="16.ready"></p>
+                <p class="retry" data-i18n="16.retry"></p>
+                <p class="solved"><span data-i18n="16.solved"></span> <span class="exit-instruction" data-i18n="ui.exitNext"></span></p>
+              </div>
+              <div class="exit-console">
+                <label class="control big-button exit-button">
+                  <input type="radio" class="advance" name="capitulo" value="next">
+                  <span class="sr-only" data-i18n="ui.pressExit"></span>
+                  <span class="button-model" aria-hidden="true"><i class="plinth"></i><i class="barrel"></i><i class="cap"></i></span>
+                  <span class="exit-status exit-locked" data-i18n="ui.locked"></span>
+                  <span class="exit-status exit-open" aria-hidden="true" data-i18n="ui.open"></span>
+                </label>
+              </div>
+            </div>
+            <div class="flex-stage anim-stage" aria-hidden="true">
+              <div class="night-room">
+                <i class="moon"></i><i class="zzz">z</i><i class="zzz">z</i><i class="zzz">z</i>
+                <pre class="keyframes-note">@keyframes wake {
+  50% { translate: 0 -30%; }
+}</pre>
+                <div class="flex-demo anim-demo sleepy"><span class="big-button"><span class="button-model"><i class="plinth"></i><i class="barrel"></i><i class="cap"><i class="face"><b></b><b></b><em></em></i></i></span></span></div>
+                <i class="bed"></i>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Livello 17 -->
+        <section class="scene flex-scene anim-scene metro" data-level="17" data-i18n-aria="17.aria">
+          <header class="scene-copy">
+            <p class="eyebrow" data-i18n="17.eyebrow"></p>
+            <h1 data-i18n="17.title"></h1>
+            <p class="lead" data-i18n="17.lead"></p>
+          </header>
+          <div class="challenge-set flex-set">
+            <div class="challenge exercise-panel">
+              <fieldset>
+                <legend data-i18n="17.q1"></legend>
+                <div class="challenge-options">
+                  <label class="control choice"><input type="radio" name="tr-prop" id="tr-prop-display" data-prop="transition-property" data-val="display"><span><code>transition-property: display</code></span></label>
+                  <label class="control choice"><input type="radio" name="tr-prop" id="tr-prop-none" data-prop="transition-property" data-val="none"><span><code>transition-property: none</code></span></label>
+                  <label class="control choice"><input type="radio" name="tr-prop" id="tr-prop-transform" data-prop="transition-property" data-val="transform"><span><code>transition-property: transform</code></span></label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend data-i18n="17.q2"></legend>
+                <div class="challenge-options">
+                  <label class="control choice"><input type="radio" name="tr-dur" id="tr-dur-dur" data-prop="transition-duration" data-val=".6s"><span><code>transition-duration: .6s</code></span></label>
+                  <label class="control choice"><input type="radio" name="tr-dur" id="tr-dur-anim" data-prop="animation-duration" data-val=".6s"><span><code>animation-duration: .6s</code></span></label>
+                  <label class="control choice"><input type="radio" name="tr-dur" id="tr-dur-delay" data-prop="transition-delay" data-val=".6s"><span><code>transition-delay: .6s</code></span></label>
+                </div>
+              </fieldset>
+              <div class="challenge-feedback" role="status">
+                <p class="ready" data-i18n="17.ready"></p>
+                <p class="retry" data-i18n="17.retry"></p>
+                <p class="solved"><span data-i18n="17.solved"></span> <span class="exit-instruction" data-i18n="ui.exitNext"></span></p>
+              </div>
+              <div class="exit-console">
+                <label class="control big-button exit-button">
+                  <input type="radio" class="advance" name="capitulo" value="next">
+                  <span class="sr-only" data-i18n="ui.pressExit"></span>
+                  <span class="button-model" aria-hidden="true"><i class="plinth"></i><i class="barrel"></i><i class="cap"></i></span>
+                  <span class="exit-status exit-locked" data-i18n="ui.locked"></span>
+                  <span class="exit-status exit-open" aria-hidden="true" data-i18n="ui.open"></span>
+                </label>
+              </div>
+            </div>
+            <div class="flex-stage anim-stage" aria-hidden="true">
+              <div class="metro-car">
+                <p class="metro-line"><b>M4</b><span data-i18n="17.sign"></span></p>
+                <div class="metro-frame">
+                  <div class="metro-inside"><span class="big-button"><span class="button-model"><i class="plinth"></i><i class="barrel"></i><i class="cap"><i class="face"><b></b><b></b><em></em></i></i></span></span></div>
+                  <div class="flex-demo doors" data-tick><i class="door door-l"></i><i class="door door-r"></i></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Livello 18 -->
+        <section class="scene flex-scene anim-scene race" data-level="18" data-i18n-aria="18.aria">
+          <header class="scene-copy">
+            <p class="eyebrow" data-i18n="18.eyebrow"></p>
+            <h1 data-i18n="18.title"></h1>
+            <p class="lead" data-i18n="18.lead"></p>
+          </header>
+          <div class="challenge-set flex-set">
+            <div class="challenge exercise-panel">
+              <fieldset>
+                <legend data-i18n="18.q1"></legend>
+                <div class="challenge-options">
+                  <label class="control choice"><input type="radio" name="rc-ease" id="rc-ease-in" data-prop="animation-timing-function" data-val="ease-in"><span><code>animation-timing-function: ease-in</code></span></label>
+                  <label class="control choice"><input type="radio" name="rc-ease" id="rc-ease-out" data-prop="animation-timing-function" data-val="ease-out"><span><code>animation-timing-function: ease-out</code></span></label>
+                  <label class="control choice"><input type="radio" name="rc-ease" id="rc-ease-linear" data-prop="animation-timing-function" data-val="linear"><span><code>animation-timing-function: linear</code></span></label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend data-i18n="18.q2"></legend>
+                <div class="challenge-options">
+                  <label class="control choice"><input type="radio" name="rc-loop" id="rc-loop-inf" data-prop="animation-iteration-count" data-val="infinite"><span><code>animation-iteration-count: infinite</code></span></label>
+                  <label class="control choice"><input type="radio" name="rc-loop" id="rc-loop-loop"><span><code>animation-loop: infinite</code></span></label>
+                  <label class="control choice"><input type="radio" name="rc-loop" id="rc-loop-dir" data-prop="animation-direction" data-val="infinite"><span><code>animation-direction: infinite</code></span></label>
+                </div>
+              </fieldset>
+              <div class="challenge-feedback" role="status">
+                <p class="ready" data-i18n="18.ready"></p>
+                <p class="retry" data-i18n="18.retry"></p>
+                <p class="solved"><span data-i18n="18.solved"></span> <span class="exit-instruction" data-i18n="ui.exitNext"></span></p>
+              </div>
+              <div class="exit-console">
+                <label class="control big-button exit-button">
+                  <input type="radio" class="advance" name="capitulo" value="next">
+                  <span class="sr-only" data-i18n="ui.pressExit"></span>
+                  <span class="button-model" aria-hidden="true"><i class="plinth"></i><i class="barrel"></i><i class="cap"></i></span>
+                  <span class="exit-status exit-locked" data-i18n="ui.locked"></span>
+                  <span class="exit-status exit-open" aria-hidden="true" data-i18n="ui.open"></span>
+                </label>
+              </div>
+            </div>
+            <div class="flex-stage anim-stage" aria-hidden="true">
+              <div class="race-track">
+                <i class="finish-line"></i>
+                <div class="lane"><div class="flex-demo racer"><i class="chip">4</i></div></div>
+                <div class="lane ghost-lane"><div class="ghost-racer"><i class="chip">1</i></div></div>
+                <p class="race-caption" data-i18n="18.caption"></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Livello 19 -->
+        <section class="scene flex-scene anim-scene hypno" data-level="19" data-i18n-aria="19.aria">
+          <header class="scene-copy">
+            <p class="eyebrow" data-i18n="19.eyebrow"></p>
+            <h1 data-i18n="19.title"></h1>
+            <p class="lead" data-i18n="19.lead"></p>
+          </header>
+          <div class="challenge-set flex-set">
+            <div class="challenge exercise-panel">
+              <fieldset>
+                <legend data-i18n="19.q1"></legend>
+                <div class="challenge-options">
+                  <label class="control choice"><input type="radio" name="pd-origin" id="pd-origin-center" data-prop="transform-origin" data-val="center"><span><code>transform-origin: center</code></span></label>
+                  <label class="control choice"><input type="radio" name="pd-origin" id="pd-origin-bottom" data-prop="transform-origin" data-val="bottom center"><span><code>transform-origin: bottom center</code></span></label>
+                  <label class="control choice"><input type="radio" name="pd-origin" id="pd-origin-top" data-prop="transform-origin" data-val="top center"><span><code>transform-origin: top center</code></span></label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend data-i18n="19.q2"></legend>
+                <div class="challenge-options">
+                  <label class="control choice"><input type="radio" name="pd-dir" id="pd-dir-alt" data-prop="animation-direction" data-val="alternate"><span><code>animation-direction: alternate</code></span></label>
+                  <label class="control choice"><input type="radio" name="pd-dir" id="pd-dir-rev" data-prop="animation-direction" data-val="reverse"><span><code>animation-direction: reverse</code></span></label>
+                  <label class="control choice"><input type="radio" name="pd-dir" id="pd-dir-normal" data-prop="animation-direction" data-val="normal"><span><code>animation-direction: normal</code></span></label>
+                </div>
+              </fieldset>
+              <div class="challenge-feedback" role="status">
+                <p class="ready" data-i18n="19.ready"></p>
+                <p class="retry" data-i18n="19.retry"></p>
+                <p class="solved"><span data-i18n="19.solved"></span> <span class="exit-instruction" data-i18n="ui.exitNext"></span></p>
+              </div>
+              <div class="exit-console">
+                <label class="control big-button exit-button">
+                  <input type="radio" class="advance" name="capitulo" value="next">
+                  <span class="sr-only" data-i18n="ui.pressExit"></span>
+                  <span class="button-model" aria-hidden="true"><i class="plinth"></i><i class="barrel"></i><i class="cap"></i></span>
+                  <span class="exit-status exit-locked" data-i18n="ui.locked"></span>
+                  <span class="exit-status exit-open" aria-hidden="true" data-i18n="ui.open"></span>
+                </label>
+              </div>
+            </div>
+            <div class="flex-stage anim-stage" aria-hidden="true">
+              <div class="hypno-room">
+                <i class="spiral"></i>
+                <div class="flex-demo pendulum"><i class="string"></i><span class="big-button"><span class="button-model"><i class="plinth"></i><i class="barrel"></i><i class="cap"><i class="face"><b></b><b></b><em></em></i></i></span></span></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Livello 20 -->
+        <section class="scene flex-scene anim-scene carousel" data-level="20" data-i18n-aria="20.aria">
+          <header class="scene-copy">
+            <p class="eyebrow" data-i18n="20.eyebrow"></p>
+            <h1 data-i18n="20.title"></h1>
+            <p class="lead" data-i18n="20.lead"></p>
+          </header>
+          <div class="challenge-set flex-set">
+            <div class="challenge exercise-panel">
+              <fieldset>
+                <legend data-i18n="20.q1"></legend>
+                <div class="challenge-options">
+                  <label class="control choice"><input type="radio" name="gr-stop" id="gr-stop-state"><span><code>animation-play-state: stop</code></span></label>
+                  <label class="control choice"><input type="radio" name="gr-stop" id="gr-stop-paused" data-prop="animation-play-state" data-val="paused"><span><code>animation-play-state: paused</code></span></label>
+                  <label class="control choice"><input type="radio" name="gr-stop" id="gr-stop-pause"><span><code>animation-pause: true</code></span></label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend data-i18n="20.q2"></legend>
+                <div class="challenge-options">
+                  <label class="control choice"><input type="radio" name="gr-media" id="gr-media-motion"><span><code>@media (motion: none)</code></span></label>
+                  <label class="control choice"><input type="radio" name="gr-media" id="gr-media-off"><span><code>@media (animation: off)</code></span></label>
+                  <label class="control choice"><input type="radio" name="gr-media" id="gr-media-reduce"><span><code>@media (prefers-reduced-motion: reduce)</code></span></label>
+                </div>
+              </fieldset>
+              <div class="challenge-feedback" role="status">
+                <p class="ready" data-i18n="20.ready"></p>
+                <p class="retry" data-i18n="20.retry"></p>
+                <p class="solved"><span data-i18n="20.solved"></span> <span class="exit-instruction" data-i18n="ui.exitNext"></span></p>
+              </div>
+              <div class="exit-console">
+                <label class="control big-button exit-button">
+                  <input type="radio" class="advance" name="capitulo" value="next">
+                  <span class="sr-only" data-i18n="ui.pressExit"></span>
+                  <span class="button-model" aria-hidden="true"><i class="plinth"></i><i class="barrel"></i><i class="cap"></i></span>
+                  <span class="exit-status exit-locked" data-i18n="ui.locked"></span>
+                  <span class="exit-status exit-open" aria-hidden="true" data-i18n="ui.open"></span>
+                </label>
+              </div>
+            </div>
+            <div class="flex-stage anim-stage" aria-hidden="true">
+              <div class="fair">
+                <i class="canopy"></i>
+                <div class="ride-floor">
+                  <div class="flex-demo ride">
+                    <i class="seat"><i class="chip">A</i></i><i class="seat"><i class="chip">B</i></i><i class="seat"><i class="chip">C</i></i><i class="seat seat-exit"><span class="big-button"><span class="button-model"><i class="plinth"></i><i class="barrel"></i><i class="cap"><i class="face"><b></b><b></b><em></em></i></i></span></span></i>
+                  </div>
+                  <i class="ride-pole"></i>
+                </div>
               </div>
             </div>
           </div>
