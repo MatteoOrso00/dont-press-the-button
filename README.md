@@ -4,6 +4,8 @@ Un escape game nel browser per imparare HTML e CSS. C'è una sola regola: non pr
 
 **Gioca:** https://matteoorso00.github.io/dont-press-the-button/
 
+![La schermata iniziale: il bottone rosso da non premere](docs/screenshots/home.jpg)
+
 Nato come esercizio di 30 minuti in classe, è diventato un gioco completo: 30 livelli, sei capitoli, monete, skin da sbloccare e tre lingue.
 
 ## Come si gioca
@@ -54,6 +56,19 @@ Ogni scena ha un pannello che mostra cosa legge un lettore di schermo, e la fras
 - **Il form muto:** `<label for>` e messaggi d'errore collegati con `aria-describedby`.
 - **La pagina da ascoltare:** testo alternativo che descrive e titoli in ordine.
 
+## Screenshot
+
+| | |
+|---|---|
+| ![Mappa dei capitoli con le spie di avanzamento](docs/screenshots/mappa.jpg) | ![Livello di Flexbox: centrare il bottone timido sul palco](docs/screenshots/flexbox.jpg) |
+| Mappa a pannello di comando | Capitolo 3 · Flexbox |
+| ![Livello di animazioni: la gara con le curve di velocità](docs/screenshots/animazioni.jpg) | ![Livello responsive: il titolo fluido su telefono e tablet](docs/screenshots/responsive.jpg) |
+| Capitolo 4 · Animazioni | Capitolo 5 · Responsive |
+| ![Livello di accessibilità: il lettore di schermo legge il bottone](docs/screenshots/accessibilita.jpg) | ![Riepilogo di fine capitolo con stelle, monete e nuova skin](docs/screenshots/capitolo-completato.jpg) |
+| Capitolo 6 · Accessibilità | Capitolo completato |
+| ![Negozio delle skin per il bottone](docs/screenshots/negozio.jpg) | ![Il gioco su telefono: un livello del capitolo Responsive](docs/screenshots/mobile-livello.jpg) |
+| Negozio delle skin | Su telefono |
+
 ## Caratteristiche
 
 - Tre lingue: italiano, inglese e spagnolo, con un interruttore nell'intestazione.
@@ -71,6 +86,7 @@ HTML, CSS e JavaScript senza librerie e senza build. I progressi si salvano in `
 ```
 index.html          tutte le scene del gioco
 favicon.svg         logo e icona della scheda
+docs/screenshots/   immagini di questo README
 css/style.css       stile di base e bottone 3D
 css/levels.css      scene dei capitoli 1 e 2
 css/flexbox.css     capitolo 3
