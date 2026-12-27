@@ -8,8 +8,9 @@
   color: inherit;
   text-align: left;
 }
-.wordmark:hover i { transform: scale(1.08); }
-.wordmark i { transition: transform .2s var(--ease); }
+.logo-mark { transition: transform .2s var(--ease); }
+.wordmark:hover .logo-mark { transform: translateY(1px) scale(1.06); }
+.wordmark:active .logo-mark { transform: translateY(2px) scale(.96); }
 
 .masthead-tools { gap: clamp(.4rem, 1.4vw, 1rem); }
 .tool, .coin-pill {

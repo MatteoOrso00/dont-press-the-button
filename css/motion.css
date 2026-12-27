@@ -72,7 +72,7 @@ body.alarm .alarm-light { animation: alarm-pulse .64s steps(1, end), alarm-sweep
 @keyframes alarm-sweep { to { rotate: 1turn; } }
 body.alarm .game main { animation: quake .5s linear; }
 body.alarm [data-level="home"] .cap { transform: translate3d(0, 18%, 1px); filter: brightness(1.18) saturate(1.2); }
-body.alarm .wordmark i { animation: alarm-pulse .64s steps(1, end); background: #ff2a1f; }
+body.alarm .logo-mark { animation: alarm-pulse .64s steps(1, end); }
 @keyframes quake {
   0%, 100% { translate: 0 0; }
   10% { translate: -6px 2px; }

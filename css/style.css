@@ -66,20 +66,11 @@ legend { padding: 0; }
 }
 .wordmark, .masthead-tools { display: flex; align-items: center; gap: .72rem; }
 .wordmark strong { font-size: .76rem; line-height: 1.04; letter-spacing: -.04em; }
-.wordmark i {
-  display: grid;
-  place-items: center;
-  width: 1.85rem;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: var(--accent);
-}
-.wordmark i::before {
-  content: "";
-  width: .55rem;
-  aspect-ratio: 1;
-  border: 1px solid var(--surface);
-  border-radius: 50%;
+.logo-mark {
+  display: block;
+  width: 2.3rem;
+  height: 2.3rem;
+  filter: drop-shadow(0 .15rem .2rem #1a0a0b38);
 }
 .masthead-tools { gap: clamp(.65rem, 2.4vw, 2rem); }
 .level-counter, .footer-copy, .reset, .eyebrow {

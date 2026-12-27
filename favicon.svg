@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 7 64 64">
+  <defs>
+    <linearGradient id="side" x1="0" x2="1">
+      <stop offset="0" stop-color="#8a0806"/>
+      <stop offset=".45" stop-color="#f33327"/>
+      <stop offset="1" stop-color="#7a0604"/>
+    </linearGradient>
+    <radialGradient id="top" cx=".38" cy=".32" r=".85">
+      <stop offset="0" stop-color="#ff9a8a"/>
+      <stop offset=".5" stop-color="#f33327"/>
+      <stop offset="1" stop-color="#b8120d"/>
+    </radialGradient>
+    <linearGradient id="base" x1="0" x2="1">
+      <stop offset="0" stop-color="#0f0d0c"/>
+      <stop offset=".45" stop-color="#3a3533"/>
+      <stop offset="1" stop-color="#0f0d0c"/>
+    </linearGradient>
+  </defs>
+  <!-- Base nera -->
+  <ellipse cx="32" cy="47" rx="28" ry="10" fill="#0f0d0c"/>
+  <rect x="4" y="40" width="56" height="7" fill="url(#base)"/>
+  <ellipse cx="32" cy="40" rx="28" ry="10" fill="#2c2725"/>
+  <!-- Corpo rosso -->
+  <path d="M14 28v10a18 7 0 0 0 36 0V28z" fill="url(#side)"/>
+  <!-- Calotta -->
+  <ellipse cx="32" cy="28" rx="18" ry="7" fill="url(#top)"/>
+  <ellipse cx="26" cy="25.6" rx="7" ry="2.3" fill="#fff" opacity=".45"/>
+</svg>
