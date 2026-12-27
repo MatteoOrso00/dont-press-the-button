@@ -28,7 +28,6 @@
   white-space: nowrap;
 }
 .tool:hover, .tool.active { color: var(--text); border-color: var(--text); }
-.tool span:first-child { font-size: .95rem; }
 .coin-pill { color: var(--text); }
 .coin-pill i {
   width: .95rem;
@@ -78,62 +77,8 @@
 /* ---------- Mappa ---------- */
 .map-scene, .shop-scene { align-content: start; }
 .map-scene h1, .shop-scene h1 { font-size: clamp(2.4rem, 6vw, 4.5rem); }
-.chapter-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
-  gap: 1rem;
-  width: min(100%, 68rem);
-  margin-top: 1rem;
-  text-align: left;
-}
-.chapter-card {
-  display: grid;
-  align-content: start;
-  gap: .9rem;
-  padding: 1.25rem;
-  border: 1px solid var(--rule);
-  border-radius: 1.1rem;
-  background: #fff;
-  box-shadow: 0 1px 0 var(--rule);
-}
-.chapter-card h2 { margin: .15rem 0 .2rem; font-size: 1.45rem; letter-spacing: -.03em; }
-.chapter-kicker, .chapter-status, .chapter-reward, .chapter-soon {
-  font: 750 .7rem/1.35 var(--mono);
-  letter-spacing: .08em;
-  color: var(--secondary);
-}
-.chapter-kicker { text-transform: uppercase; color: var(--accent); }
-.chapter-desc { color: var(--secondary); font-size: .92rem; }
-.chapter-status { margin-top: .55rem; }
-.chapter-card.done { border-color: var(--accent); }
-.chapter-card.done .chapter-status::before { content: "✓ "; color: var(--accent); }
-.chapter-card.locked, .chapter-card.soon { background: none; border-style: dashed; }
-.chapter-card.locked h2, .chapter-card.soon h2 { color: var(--secondary); }
-.chapter-card.locked .chapter-status::before, .chapter-card.soon .chapter-status::before { content: "🔒 "; }
-.chapter-reward { padding-top: .75rem; border-top: 1px solid var(--rule); }
-
-.level-tiles { display: grid; gap: .4rem; margin: 0; padding: 0; list-style: none; }
-.level-tile {
-  display: grid;
-  grid-template-columns: 2.4rem 1fr auto;
-  align-items: center;
-  gap: .6rem;
-  width: 100%;
-  padding: .6rem .75rem;
-  border: 1px solid var(--rule);
-  border-radius: .7rem;
-  background: var(--paper);
-  color: var(--text);
-  text-align: left;
-  transition: transform .16s, border-color .16s;
-}
-.level-tile:hover:not(:disabled) { transform: translateX(3px); border-color: var(--text); }
-.level-tile:disabled { cursor: not-allowed; opacity: .45; }
-.tile-num { font: 800 .72rem/1 var(--mono); color: var(--accent); }
-.tile-name { font-weight: 650; font-size: .9rem; }
-.tile-stars { color: #d9a000; letter-spacing: .05em; font-size: .9rem; }
-.level-tile:not(.cleared) .tile-stars { color: var(--rule); }
 .map-footer { grid-column: 1 / -1; text-align: center; margin-top: 1rem; }
+/* Pannelli dei capitoli: vedi css/motion.css */
 
 /* ---------- Negozio ---------- */
 .skin-grid {

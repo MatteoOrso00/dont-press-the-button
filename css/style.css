@@ -367,7 +367,7 @@ h1 {
   border-radius: 2rem;
   background: #221914;
   color: #fff8ef;
-  font: 750 .68rem/1.15 var(--mono);
+  font: 750 .72rem/1.15 var(--mono);
   white-space: nowrap;
 }
 .exit-locked { display: var(--exit-locked, block); }

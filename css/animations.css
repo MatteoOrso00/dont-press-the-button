@@ -52,9 +52,13 @@
 .shards i:nth-child(3n) { animation-delay: .21s; }
 
 @media (prefers-reduced-motion: reduce) {
+  /* Niente movimento, ma gli stati arrivano comunque: le animazioni saltano
+     subito al fotogramma finale e i cambi di colore restano brevi. */
   *, *::before, *::after {
-    animation: none !important;
-    transition: none !important;
+    animation-duration: .01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .12s !important;
     scroll-behavior: auto !important;
   }
 }

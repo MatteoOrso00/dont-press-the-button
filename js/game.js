@@ -127,17 +127,23 @@
 
   /* ---------- Navigazione ---------- */
 
-  function go(target) {
-    scene = target;
-    form.dataset.scene = target;
-    if (isLevel(target)) {
-      resetInputs(target);
-      mistakes = 0;
-    }
-    render();
-    window.scrollTo({ top: 0 });
-    const heading = section(target) && section(target).querySelector("h1");
-    if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
+  function go(target, opts = {}) {
+    const apply = () => {
+      scene = target;
+      form.dataset.scene = target;
+      if (isLevel(target)) {
+        resetInputs(target);
+        mistakes = 0;
+      }
+      render();
+      window.scrollTo({ top: 0 });
+      const heading = section(target) && section(target).querySelector("h1");
+      if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
+    };
+    // Cambio di scena: la nuova stanza si apre a cerchio dal punto premuto.
+    const animate = opts.animate !== false && target !== scene && document.startViewTransition && !reduceMotion();
+    if (animate) document.startViewTransition(apply);
+    else apply();
   }
 
   form.addEventListener("submit", (e) => e.preventDefault());
@@ -155,7 +161,7 @@
     // Il bottone rosso di una scena è un radio con classe "advance".
     if (input.classList.contains("advance")) {
       input.checked = false;
-      if (id === "home") go(Object.keys(state.levels).length ? "map" : "01");
+      if (id === "home") pressForbidden(() => go(Object.keys(state.levels).length ? "map" : "01"));
       else if (isLevel(id) && levelStatus(id).correct) completeLevel(id);
       return;
     }
@@ -165,12 +171,18 @@
       const { allAnswered, correct } = levelStatus(id);
       if (allAnswered && !correct) mistakes++;
       // Stato del feedback per i livelli che non hanno regole :has() dedicate.
+      const wasSolved = sec.classList.contains("is-solved");
       sec.classList.toggle("is-answered", allAnswered && !correct);
       sec.classList.toggle("is-solved", correct);
+      const panel = input.closest(".challenge") || sec;
+      if (allAnswered && !correct) replay(panel, "shake");
+      if (correct && !wasSolved) replay(panel, "solved-flash");
     }
   });
 
   document.addEventListener("click", (e) => {
+    const cover = e.target.closest(".cover");
+    if (cover) { e.preventDefault(); replay(cover, "rattle"); return; }
     const nav = e.target.closest("[data-nav]");
     if (nav) {
       if (nav.closest("dialog")) { pendingNext = null; closeToMap = false; $("result-dialog").close(); }
@@ -185,7 +197,7 @@
 
     if (e.target.closest("#reset-progress") && window.confirm(t("ui.resetConfirm"))) {
       const lang = state.lang;
-      state = defaultState(); state.lang = lang; save(); applyLang(); go("home");
+      state = defaultState(); state.lang = lang; save(); applyLang(); go("home", { animate: false });
     }
   });
 
@@ -207,9 +219,11 @@
       if (ch.reward && !state.owned.includes(ch.reward)) state.owned.push(ch.reward);
       chapterMsg = t("result.chapter", { n: DATA.CHAPTER_BONUS, skin: t("skin." + ch.reward) });
     }
+    const shownCoins = Number($("coin-count").textContent) || 0;
     save();
     render();
-    bumpCoins(gained > 0 || chapterMsg);
+    // Il contatore resta fermo finché le monete non arrivano dal riepilogo.
+    $("coin-count").textContent = shownCoins;
 
     const next = nextLevelAfter(id);
     const allDone = playable().every(chapterDone);
@@ -217,8 +231,11 @@
 
     $("result-eyebrow").textContent = t("result.eyebrow", { id: levelCode(id) });
     $("result-title").textContent = t("result.t" + stars);
-    $("result-stars").textContent = "★".repeat(stars) + "☆".repeat(3 - stars);
+    $("result-stars").innerHTML = starRow(stars, "pop");
     $("result-coins").textContent = gained ? t("result.coins", { n: gained }) : t("result.noCoins");
+    const reward = $("result-reward");
+    reward.hidden = !chapterMsg;
+    reward.innerHTML = chapterMsg ? `<span class="rays"></span><span data-skin="${ch.reward}">${buttonModel}</span>` : "";
     $("result-extra").textContent = chapterMsg || (mistakes ? t("result.mistakes", { n: mistakes }) : t("result.clean"));
     $("result-dialog").classList.toggle("chapter-clear", Boolean(chapterMsg));
     const nextBtn = $("result-next");
@@ -226,6 +243,7 @@
     nextBtn.textContent = pendingNext === "out" ? t("result.finish") : t("result.next");
     closeToMap = true;
     $("result-dialog").showModal();
+    flyCoins(state.coins - shownCoins, shownCoins);
     nextBtn.hidden ? $("result-dialog").querySelector("[data-nav]").focus() : nextBtn.focus();
   }
 
@@ -244,10 +262,75 @@
     closeToMap = false;
   });
 
-  function bumpCoins(yes) {
-    if (!yes) return;
+  /* ---------- Movimento ---------- */
+
+  const reduceMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Riavvia un'animazione CSS legata a una classe.
+  function replay(el, cls) {
+    el.classList.remove(cls);
+    void el.offsetWidth;
+    el.classList.add(cls);
+    el.addEventListener("animationend", () => el.classList.remove(cls), { once: true });
+  }
+
+  // Ricorda il punto premuto: da lì si apre la transizione e parte il lampo del bottone.
+  document.addEventListener("pointerdown", (e) => {
+    const root = document.documentElement.style;
+    root.setProperty("--vt-x", e.clientX + "px");
+    root.setProperty("--vt-y", e.clientY + "px");
+    const btn = e.target.closest(".big-button");
+    if (btn && !e.target.closest(".cover")) replay(btn, "pressed");
+  }, true);
+
+  // Premere il bottone proibito: allarme rosso, poi si entra nella pagina.
+  function pressForbidden(done) {
+    if (reduceMotion()) { done(); return; }
+    document.body.classList.add("alarm");
+    setTimeout(() => { document.body.classList.remove("alarm"); done(); }, 640);
+  }
+
+  function countUp(el, from, to, ms) {
+    if (from === to || reduceMotion()) { el.textContent = to; return; }
+    const t0 = performance.now();
+    const step = (now) => {
+      const k = Math.min(1, (now - t0) / ms);
+      el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }
+
+  // Le monete guadagnate volano dal riepilogo al contatore in alto.
+  function flyCoins(amount, from) {
+    const counter = $("coin-count");
     const pill = document.querySelector(".coin-pill");
-    pill.classList.remove("bump"); void pill.offsetWidth; pill.classList.add("bump");
+    if (amount <= 0) { counter.textContent = state.coins; return; }
+    if (reduceMotion()) { counter.textContent = state.coins; replay(pill, "bump"); return; }
+    const dialog = $("result-dialog");
+    const a = $("result-coins").getBoundingClientRect();
+    const b = pill.getBoundingClientRect();
+    const n = Math.min(8, Math.max(3, Math.round(amount / 5)));
+    let landed = 0;
+    for (let i = 0; i < n; i++) {
+      const coin = document.createElement("i");
+      coin.className = "flying-coin";
+      dialog.appendChild(coin);
+      const x0 = a.left + a.width / 2 + (i - n / 2) * 10, y0 = a.top + a.height / 2;
+      const x1 = b.left + 14, y1 = b.top + b.height / 2;
+      const lift = 60 + Math.random() * 60;
+      const anim = coin.animate([
+        { transform: `translate(${x0}px, ${y0}px) scale(.6)`, opacity: 0 },
+        { transform: `translate(${(x0 + x1) / 2}px, ${Math.min(y0, y1) - lift}px) scale(1.1)`, opacity: 1, offset: .45 },
+        { transform: `translate(${x1}px, ${y1}px) scale(.7)`, opacity: 1 },
+      ], { duration: 720, delay: 380 + i * 70, easing: "cubic-bezier(.5,0,.2,1)", fill: "both" });
+      anim.onfinish = () => {
+        coin.remove();
+        landed++;
+        replay(pill, "bump");
+        if (landed === n) countUp(counter, from, state.coins, 300);
+      };
+    }
   }
 
   /* ---------- Negozio ---------- */
@@ -271,42 +354,58 @@
     return chapterNumber(ch) + "-" + (ch.levels.indexOf(id) + 1);
   }
 
+  const ICON = {
+    star: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 6 6.5.8-4.8 4.5 1.2 6.5L12 17.2l-5.8 3.2 1.2-6.5-4.8-4.5 6.5-.8z"/></svg>',
+    lock: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8.2 10.5V8a3.8 3.8 0 0 1 7.6 0v2.5"/></svg>',
+  };
+
   const buttonModel = '<span class="big-button" aria-hidden="true"><span class="button-model"><i class="plinth"></i><i class="barrel"></i><i class="cap"></i></span></span>';
-  const starText = (n) => "★".repeat(n) + "☆".repeat(3 - n);
+  const starRow = (n, cls = "") =>
+    `<span class="stars ${cls}" role="img" aria-label="${n} / 3">` +
+    [0, 1, 2].map((i) => `<i class="${i < n ? "on" : ""}" style="--i:${i}">${ICON.star}</i>`).join("") + "</span>";
 
   function renderMap() {
+    // Il primo livello non completato di un capitolo aperto viene segnalato come "prossimo".
+    const next = playable().filter(chapterUnlocked).flatMap((c) => c.levels).find((id) => !isDone(id));
     $("chapter-list").innerHTML = DATA.chapters.map((ch, i) => {
       const n = i + 1;
       const unlocked = chapterUnlocked(ch);
       const done = ch.levels.filter(isDone).length;
       const cls = ch.comingSoon ? "soon" : unlocked ? (chapterDone(ch) ? "done" : "open") : "locked";
-      let status;
-      if (ch.comingSoon) status = t("ui.comingSoon");
-      else if (!unlocked) status = t("map.locked", { n: n - 1 });
-      else status = done + " / " + ch.levels.length;
+
+      const hazard = unlocked ? "" :
+        `<p class="hazard"><span>${ICON.lock}${ch.comingSoon ? t("ui.comingSoon") : t("map.locked", { n: n - 1 })}</span></p>`;
+
+      const leds = ch.comingSoon ? "" :
+        `<span class="leds" role="img" aria-label="${done} / ${ch.levels.length}">${ch.levels.map((id) => `<i class="${isDone(id) ? "on" : ""}"></i>`).join("")}</span>`;
 
       const levels = ch.comingSoon
         ? `<p class="chapter-soon">${t("map.soon")}</p>`
-        : `<ol class="level-tiles">${ch.levels.map((id, j) => {
+        : `<ol class="level-keys">${ch.levels.map((id, j) => {
             const stars = state.levels[id] ? state.levels[id].stars : 0;
-            return `<li><button type="button" class="level-tile${stars ? " cleared" : ""}" data-play="${id}" ${unlocked ? "" : "disabled"}>
-              <span class="tile-num">${n}-${j + 1}</span>
-              <span class="tile-name">${t("lvl." + id)}</span>
-              <span class="tile-stars" aria-label="${stars} / 3">${starText(stars)}</span>
+            const state_ = stars ? " cleared" : id === next ? " next" : "";
+            return `<li><button type="button" class="level-key${state_}" data-play="${id}" ${unlocked ? "" : "disabled"}>
+              <span class="key-cap" aria-hidden="true"></span>
+              <span class="key-code">${n}-${j + 1}</span>
+              <span class="key-name">${t("lvl." + id)}</span>
+              ${starRow(stars)}
             </button></li>`;
           }).join("")}</ol>`;
 
       const reward = ch.reward
-        ? `<p class="chapter-reward">${t(state.rewards[ch.id] ? "map.rewardDone" : "map.reward", { skin: t("skin." + ch.reward) })}</p>`
+        ? `<p class="chapter-reward"><span class="reward-chip" data-skin="${ch.reward}" aria-hidden="true"></span>${t(state.rewards[ch.id] ? "map.rewardDone" : "map.reward", { skin: t("skin." + ch.reward) })}</p>`
         : "";
 
       return `<article class="chapter-card ${cls}" style="--chapter:${n}">
+        ${hazard}
         <header>
-          <p class="chapter-kicker">${t("ui.chapter")} ${n}</p>
-          <h2>${t("ch." + ch.id + ".name")}</h2>
-          <p class="chapter-desc">${t("ch." + ch.id + ".desc")}</p>
-          <p class="chapter-status">${status}</p>
+          <div>
+            <p class="chapter-kicker">${t("ui.chapter")} ${n}</p>
+            <h2>${t("ch." + ch.id + ".name")}</h2>
+          </div>
+          ${leds}
         </header>
+        <p class="chapter-desc">${t("ch." + ch.id + ".desc")}</p>
         ${levels}
         ${reward}
       </article>`;
@@ -362,6 +461,9 @@
   }
 
   /* ---------- Avvio ---------- */
+  document.querySelectorAll(".exit-button").forEach((b) =>
+    b.insertAdjacentHTML("beforeend", '<span class="cover" aria-hidden="true"><i class="hinge"></i></span>'));
+  document.body.insertAdjacentHTML("beforeend", '<div class="alarm-light" aria-hidden="true"></div>');
   applyLang();
-  go("home");
+  go("home", { animate: false });
 })();

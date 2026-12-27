@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="css/animations.css">
     <link rel="stylesheet" href="css/game.css">
     <link rel="stylesheet" href="css/flexbox.css">
+    <link rel="stylesheet" href="css/motion.css">
   </head>
   <body>
     <!-- Cada control de avance selecciona un capítulo del mismo grupo de radios.
@@ -20,8 +21,8 @@
         <div class="masthead-tools">
           <span class="level-counter" role="status" id="level-counter"></span>
           <span class="coin-pill" title="Monedas" data-i18n-title="ui.coins"><i aria-hidden="true"></i><b id="coin-count">0</b><span class="sr-only" data-i18n="ui.coins">Monedas</span></span>
-          <button type="button" class="tool" data-nav="map" aria-label="Mapa" data-i18n-aria="ui.map"><span aria-hidden="true">⌖</span><span data-i18n="ui.map">Mapa</span></button>
-          <button type="button" class="tool" data-nav="shop" aria-label="Tienda" data-i18n-aria="ui.shop"><span aria-hidden="true">✦</span><span data-i18n="ui.shop">Tienda</span></button>
+          <button type="button" class="tool" data-nav="map" aria-label="Mapa" data-i18n-aria="ui.map"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4.5 3.5 6.5v13l5.5-2 6 2 5.5-2v-13l-5.5 2z"/><path d="M9 4.5v13M15 6.5v13"/></svg><span data-i18n="ui.map">Mapa</span></button>
+          <button type="button" class="tool" data-nav="shop" aria-label="Tienda" data-i18n-aria="ui.shop"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 8.5h13.6l-1.1 10.7a2 2 0 0 1-2 1.8H8.3a2 2 0 0 1-2-1.8z"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5"/></svg><span data-i18n="ui.shop">Tienda</span></button>
           <label class="lang-picker"><span class="sr-only" data-i18n="ui.language">Idioma</span>
             <select id="lang-select">
               <option value="it">IT</option>
@@ -831,6 +832,7 @@ button  { color: green; }
         <h2 id="result-title"></h2>
         <p class="result-stars" id="result-stars" aria-hidden="true"></p>
         <p class="result-coins" id="result-coins"></p>
+        <div class="result-reward" id="result-reward" aria-hidden="true" hidden></div>
         <p class="result-extra" id="result-extra"></p>
         <div class="result-actions">
           <button type="button" class="pill" data-nav="map" data-i18n="ui.map">Mapa</button>
