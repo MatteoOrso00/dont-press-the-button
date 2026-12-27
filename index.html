@@ -12,6 +12,8 @@
     <link rel="stylesheet" href="css/flexbox.css">
     <link rel="stylesheet" href="css/anim.css">
     <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/a11y.css">
+    <link rel="stylesheet" href="css/a11y-variants.css">
     <link rel="stylesheet" href="css/motion.css">
   </head>
   <body>
@@ -1289,6 +1291,264 @@ button  { color: green; }
             </div>
             <div class="flex-stage rs-stage" aria-hidden="true">
               <div class="studio"><div class="device phone "><i class="notch"></i><div class="screen"><div class="vp-page"><b class="vp-title" data-i18n="25.page"></b><i class="np-line"></i><i class="np-line"></i><i class="np-line short"></i><span class="flex-demo tap-target" data-i18n="15.exitKey"></span></div></div></div><i class="fingertip"></i></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Livello 26 -->
+        <section class="scene flex-scene ax-scene icon-scene" data-level="26" data-i18n-aria="26.aria">
+          <header class="scene-copy">
+            <p class="eyebrow" data-i18n="26.eyebrow"></p>
+            <h1 data-i18n="26.title"></h1>
+            <p class="lead" data-i18n="26.lead"></p>
+          </header>
+          <div class="challenge-set flex-set">
+            <div class="challenge exercise-panel">
+              <fieldset>
+                <legend data-i18n="26.q1"></legend>
+                <div class="challenge-options">
+                  <label class="control choice"><input type="radio" name="ax-name" id="ax-name-role"><span><code data-i18n="26.c.role"></code></span></label>
+                  <label class="control choice"><input type="radio" name="ax-name" id="ax-name-label"><span><code data-i18n="26.c.label"></code></span></label>
+                  <label class="control choice"><input type="radio" name="ax-name" id="ax-name-alt"><span><code data-i18n="26.c.alt"></code></span></label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend data-i18n="26.q2"></legend>
+                <div class="challenge-options">
+                  <label class="control choice"><input type="radio" name="ax-icon" id="ax-icon-hidden"><span><code>aria-hidden="true"</code></span></label>
+                  <label class="control choice"><input type="radio" name="ax-icon" id="ax-icon-none"><span><code>display: none</code></span></label>
+                  <label class="control choice"><input type="radio" name="ax-icon" id="ax-icon-empty"><span><code>aria-label=""</code></span></label>
+                </div>
+              </fieldset>
+              <div class="challenge-feedback" role="status">
+                <p class="ready" data-i18n="26.ready"></p>
+                <p class="retry" data-i18n="26.retry"></p>
+                <p class="solved"><span data-i18n="26.solved"></span> <span class="exit-instruction" data-i18n="ui.exitNext"></span></p>
+              </div>
+              <div class="exit-console">
+                <label class="control big-button exit-button">
+                  <input type="radio" class="advance" name="capitulo" value="next">
+                  <span class="sr-only" data-i18n="ui.pressExit"></span>
+                  <span class="button-model" aria-hidden="true"><i class="plinth"></i><i class="barrel"></i><i class="cap"></i></span>
+                  <span class="exit-status exit-locked" data-i18n="ui.locked"></span>
+                  <span class="exit-status exit-open" aria-hidden="true" data-i18n="ui.open"></span>
+                </label>
+              </div>
+            </div>
+            <div class="flex-stage ax-stage" aria-hidden="true">
+              <div class="a11y-stage toolbar-stage">
+                <div class="app-bar"><i class="app-dot"></i><i class="app-dot"></i><i class="app-dot"></i><span class="app-title" data-i18n="26.app"></span><span class="icon-btn"><svg class="tool-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20.5V4.5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16"/><path d="M3 20.5h14"/><path d="M11.5 12.5h.01"/><path d="M15 8.5h5M17.5 6l2.5 2.5-2.5 2.5"/></svg></span></div>
+                <div class="sr-panel"><p class="sr-head"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><span data-i18n="ui.sr"></span></p><p class="sr-line"><span class="v v-default v-ax-name-default" data-i18n="26.sr.noname"></span><span class="v v-ax-name-role" data-i18n="26.sr.noname"></span><span class="v v-ax-name-label" data-i18n="26.sr.named"></span><span class="v v-ax-name-alt" data-i18n="26.sr.noname"></span></p><p class="sr-line"><span class="v v-default v-ax-icon-default" data-i18n="26.sr.img"></span><span class="v v-ax-icon-hidden" data-i18n="26.sr.quiet"></span><span class="v v-ax-icon-none" data-i18n="26.sr.quiet"></span><span class="v v-ax-icon-empty" data-i18n="26.sr.img"></span></p></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Livello 27 -->
+        <section class="scene flex-scene ax-scene contrast-scene" data-level="27" data-i18n-aria="27.aria">
+          <header class="scene-copy">
+            <p class="eyebrow" data-i18n="27.eyebrow"></p>
+            <h1 data-i18n="27.title"></h1>
+            <p class="lead" data-i18n="27.lead"></p>
+          </header>
+          <div class="challenge-set flex-set">
+            <div class="challenge exercise-panel">
+              <fieldset>
+                <legend data-i18n="27.q1"></legend>
+                <div class="challenge-options">
+                  <label class="control choice"><input type="radio" name="ax-color" id="ax-color-light" data-prop="color" data-val="#b5b5b5"><span><code>color: #b5b5b5</code></span></label>
+                  <label class="control choice"><input type="radio" name="ax-color" id="ax-color-dark" data-prop="color" data-val="#595959"><span><code>color: #595959</code></span></label>
+                  <label class="control choice"><input type="radio" name="ax-color" id="ax-color-mid" data-prop="color" data-val="#8a8a8a"><span><code>color: #8a8a8a</code></span></label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend data-i18n="27.q2"></legend>
+                <div class="challenge-options">
+                  <label class="control choice"><input type="radio" name="ax-ratio" id="ax-ratio-3"><span><code>3:1</code></span></label>
+                  <label class="control choice"><input type="radio" name="ax-ratio" id="ax-ratio-45"><span><code>4.5:1</code></span></label>
+                  <label class="control choice"><input type="radio" name="ax-ratio" id="ax-ratio-1"><span><code>1:1</code></span></label>
+                </div>
+              </fieldset>
+              <div class="challenge-feedback" role="status">
+                <p class="ready" data-i18n="27.ready"></p>
+                <p class="retry" data-i18n="27.retry"></p>
+                <p class="solved"><span data-i18n="27.solved"></span> <span class="exit-instruction" data-i18n="ui.exitNext"></span></p>
+              </div>
+              <div class="exit-console">
+                <label class="control big-button exit-button">
+                  <input type="radio" class="advance" name="capitulo" value="next">
+                  <span class="sr-only" data-i18n="ui.pressExit"></span>
+                  <span class="button-model" aria-hidden="true"><i class="plinth"></i><i class="barrel"></i><i class="cap"></i></span>
+                  <span class="exit-status exit-locked" data-i18n="ui.locked"></span>
+                  <span class="exit-status exit-open" aria-hidden="true" data-i18n="ui.open"></span>
+                </label>
+              </div>
+            </div>
+            <div class="flex-stage ax-stage" aria-hidden="true">
+              <div class="a11y-stage ticket-stage">
+                <div class="flex-demo ticket">
+                  <p class="ticket-kicker" data-i18n="27.kicker"></p>
+                  <p class="ticket-title" data-i18n="27.ticket"></p>
+                  <p class="ticket-small" data-i18n="27.small"></p>
+                  <i class="ticket-barcode"></i>
+                </div>
+                <p class="contrast-badge"><span class="v v-default v-ax-color-default" data-i18n="27.r.light"></span><span class="v v-ax-color-light" data-i18n="27.r.light"></span><span class="v v-ax-color-dark" data-i18n="27.r.dark"></span><span class="v v-ax-color-mid" data-i18n="27.r.mid"></span></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Livello 28 -->
+        <section class="scene flex-scene ax-scene focus-scene" data-level="28" data-i18n-aria="28.aria">
+          <header class="scene-copy">
+            <p class="eyebrow" data-i18n="28.eyebrow"></p>
+            <h1 data-i18n="28.title"></h1>
+            <p class="lead" data-i18n="28.lead"></p>
+          </header>
+          <div class="challenge-set flex-set">
+            <div class="challenge exercise-panel">
+              <fieldset>
+                <legend data-i18n="28.q1"></legend>
+                <div class="challenge-options">
+                  <label class="control choice"><input type="radio" name="ax-focus" id="ax-focus-none"><span><code>outline: none</code></span></label>
+                  <label class="control choice"><input type="radio" name="ax-focus" id="ax-focus-hover"><span><code>:hover { outline: 3px solid }</code></span></label>
+                  <label class="control choice"><input type="radio" name="ax-focus" id="ax-focus-visible"><span><code>:focus-visible { outline: 3px solid }</code></span></label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend data-i18n="28.q2"></legend>
+                <div class="challenge-options">
+                  <label class="control choice"><input type="radio" name="ax-el" id="ax-el-div"><span><code>&lt;div onclick&gt;</code></span></label>
+                  <label class="control choice"><input type="radio" name="ax-el" id="ax-el-button"><span><code>&lt;button&gt;</code></span></label>
+                  <label class="control choice"><input type="radio" name="ax-el" id="ax-el-span"><span><code>&lt;span&gt;</code></span></label>
+                </div>
+              </fieldset>
+              <div class="challenge-feedback" role="status">
+                <p class="ready" data-i18n="28.ready"></p>
+                <p class="retry" data-i18n="28.retry"></p>
+                <p class="solved"><span data-i18n="28.solved"></span> <span class="exit-instruction" data-i18n="ui.exitNext"></span></p>
+              </div>
+              <div class="exit-console">
+                <label class="control big-button exit-button">
+                  <input type="radio" class="advance" name="capitulo" value="next">
+                  <span class="sr-only" data-i18n="ui.pressExit"></span>
+                  <span class="button-model" aria-hidden="true"><i class="plinth"></i><i class="barrel"></i><i class="cap"></i></span>
+                  <span class="exit-status exit-locked" data-i18n="ui.locked"></span>
+                  <span class="exit-status exit-open" aria-hidden="true" data-i18n="ui.open"></span>
+                </label>
+              </div>
+            </div>
+            <div class="flex-stage ax-stage" aria-hidden="true">
+              <div class="a11y-stage keyboard-stage">
+                <div class="tab-row"><span class="fake-btn" data-i18n="28.b1"></span><span class="fake-btn" data-i18n="28.b2"></span><span class="fake-btn" data-i18n="28.b3"></span></div>
+                <span class="tab-key">Tab</span>
+                <div class="sr-panel"><p class="sr-head"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><span data-i18n="ui.sr"></span></p><p class="sr-line"><span class="v v-default v-ax-focus-default" data-i18n="28.sr.lost"></span><span class="v v-ax-focus-none" data-i18n="28.sr.lost"></span><span class="v v-ax-focus-hover" data-i18n="28.sr.hover"></span><span class="v v-ax-focus-visible" data-i18n="28.sr.found"></span></p><p class="sr-line"><span class="v v-default v-ax-el-default" data-i18n="28.sr.idle"></span><span class="v v-ax-el-div" data-i18n="28.sr.skip"></span><span class="v v-ax-el-button" data-i18n="28.sr.button"></span><span class="v v-ax-el-span" data-i18n="28.sr.skip"></span></p></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Livello 29 -->
+        <section class="scene flex-scene ax-scene form-scene" data-level="29" data-i18n-aria="29.aria">
+          <header class="scene-copy">
+            <p class="eyebrow" data-i18n="29.eyebrow"></p>
+            <h1 data-i18n="29.title"></h1>
+            <p class="lead" data-i18n="29.lead"></p>
+          </header>
+          <div class="challenge-set flex-set">
+            <div class="challenge exercise-panel">
+              <fieldset>
+                <legend data-i18n="29.q1"></legend>
+                <div class="challenge-options">
+                  <label class="control choice"><input type="radio" name="ax-label" id="ax-label-placeholder"><span><code>placeholder="Email"</code></span></label>
+                  <label class="control choice"><input type="radio" name="ax-label" id="ax-label-span"><span><code>&lt;span&gt;Email&lt;/span&gt;</code></span></label>
+                  <label class="control choice"><input type="radio" name="ax-label" id="ax-label-for"><span><code>&lt;label for="email"&gt;</code></span></label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend data-i18n="29.q2"></legend>
+                <div class="challenge-options">
+                  <label class="control choice"><input type="radio" name="ax-err" id="ax-err-describe"><span><code>aria-describedby="email-error"</code></span></label>
+                  <label class="control choice"><input type="radio" name="ax-err" id="ax-err-red"><span><code>color: red</code></span></label>
+                  <label class="control choice"><input type="radio" name="ax-err" id="ax-err-hidden"><span><code>aria-hidden="true"</code></span></label>
+                </div>
+              </fieldset>
+              <div class="challenge-feedback" role="status">
+                <p class="ready" data-i18n="29.ready"></p>
+                <p class="retry" data-i18n="29.retry"></p>
+                <p class="solved"><span data-i18n="29.solved"></span> <span class="exit-instruction" data-i18n="ui.exitNext"></span></p>
+              </div>
+              <div class="exit-console">
+                <label class="control big-button exit-button">
+                  <input type="radio" class="advance" name="capitulo" value="next">
+                  <span class="sr-only" data-i18n="ui.pressExit"></span>
+                  <span class="button-model" aria-hidden="true"><i class="plinth"></i><i class="barrel"></i><i class="cap"></i></span>
+                  <span class="exit-status exit-locked" data-i18n="ui.locked"></span>
+                  <span class="exit-status exit-open" aria-hidden="true" data-i18n="ui.open"></span>
+                </label>
+              </div>
+            </div>
+            <div class="flex-stage ax-stage" aria-hidden="true">
+              <div class="a11y-stage form-stage">
+                <div class="mini-form">
+                  <p class="form-title" data-i18n="29.form"></p>
+                  <span class="field-label" data-i18n="29.email"></span>
+                  <span class="field"><span class="field-ph" data-i18n="29.email"></span><span class="field-value">bottone.it</span></span>
+                  <span class="field-error" data-i18n="29.error"></span>
+                </div>
+                <div class="sr-panel"><p class="sr-head"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><span data-i18n="ui.sr"></span></p><p class="sr-line"><span class="v v-default v-ax-label-default" data-i18n="29.sr.noname"></span><span class="v v-ax-label-placeholder" data-i18n="29.sr.placeholder"></span><span class="v v-ax-label-span" data-i18n="29.sr.noname"></span><span class="v v-ax-label-for" data-i18n="29.sr.named"></span></p><p class="sr-line"><span class="v v-default v-ax-err-default" data-i18n="29.sr.quiet"></span><span class="v v-ax-err-describe" data-i18n="29.sr.err"></span><span class="v v-ax-err-red" data-i18n="29.sr.quiet"></span><span class="v v-ax-err-hidden" data-i18n="29.sr.quiet"></span></p></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Livello 30 -->
+        <section class="scene flex-scene ax-scene page-scene" data-level="30" data-i18n-aria="30.aria">
+          <header class="scene-copy">
+            <p class="eyebrow" data-i18n="30.eyebrow"></p>
+            <h1 data-i18n="30.title"></h1>
+            <p class="lead" data-i18n="30.lead"></p>
+          </header>
+          <div class="challenge-set flex-set">
+            <div class="challenge exercise-panel">
+              <fieldset>
+                <legend data-i18n="30.q1"></legend>
+                <div class="challenge-options">
+                  <label class="control choice"><input type="radio" name="ax-alt" id="ax-alt-file"><span><code>alt="image.png"</code></span></label>
+                  <label class="control choice"><input type="radio" name="ax-alt" id="ax-alt-desc"><span><code data-i18n="30.c.desc"></code></span></label>
+                  <label class="control choice"><input type="radio" name="ax-alt" id="ax-alt-generic"><span><code data-i18n="30.c.generic"></code></span></label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend data-i18n="30.q2"></legend>
+                <div class="challenge-options">
+                  <label class="control choice"><input type="radio" name="ax-head" id="ax-head-divs"><span><code>&lt;div class="titolo"&gt;</code></span></label>
+                  <label class="control choice"><input type="radio" name="ax-head" id="ax-head-skip"><span><code>h1 → h4</code></span></label>
+                  <label class="control choice"><input type="radio" name="ax-head" id="ax-head-order"><span><code>h1 → h2 → h2</code></span></label>
+                </div>
+              </fieldset>
+              <div class="challenge-feedback" role="status">
+                <p class="ready" data-i18n="30.ready"></p>
+                <p class="retry" data-i18n="30.retry"></p>
+                <p class="solved"><span data-i18n="30.solved"></span> <span class="exit-instruction" data-i18n="ui.exitNext"></span></p>
+              </div>
+              <div class="exit-console">
+                <label class="control big-button exit-button">
+                  <input type="radio" class="advance" name="capitulo" value="next">
+                  <span class="sr-only" data-i18n="ui.pressExit"></span>
+                  <span class="button-model" aria-hidden="true"><i class="plinth"></i><i class="barrel"></i><i class="cap"></i></span>
+                  <span class="exit-status exit-locked" data-i18n="ui.locked"></span>
+                  <span class="exit-status exit-open" aria-hidden="true" data-i18n="ui.open"></span>
+                </label>
+              </div>
+            </div>
+            <div class="flex-stage ax-stage" aria-hidden="true">
+              <div class="a11y-stage page-stage">
+                <div class="mini-page"><span class="mini-photo"><span class="big-button"><span class="button-model"><i class="plinth"></i><i class="barrel"></i><i class="cap"><i class="face"><b></b><b></b><em></em></i></i></span></span></span>
+                  <p class="outline"><span class="v v-default v-ax-head-default" data-i18n="30.o.none"></span><span class="v v-ax-head-divs" data-i18n="30.o.none"></span><span class="v v-ax-head-skip" data-i18n="30.o.skip"></span><span class="v v-ax-head-order" data-i18n="30.o.order"></span></p>
+                </div>
+                <div class="sr-panel"><p class="sr-head"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg><span data-i18n="ui.sr"></span></p><p class="sr-line"><span class="v v-default v-ax-alt-default" data-i18n="30.sr.noalt"></span><span class="v v-ax-alt-file" data-i18n="30.sr.file"></span><span class="v v-ax-alt-desc" data-i18n="30.sr.alt"></span><span class="v v-ax-alt-generic" data-i18n="30.sr.generic"></span></p></div>
+              </div>
             </div>
           </div>
         </section>

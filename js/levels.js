@@ -23,7 +23,6 @@ window.GAME_DATA = {
       levels: ["11", "12", "13", "14", "15"],
       reward: "jelly",
     },
-    // Capitoli in arrivo: visibili sulla mappa ma non ancora giocabili.
     {
       id: "c4",
       levels: ["16", "17", "18", "19", "20"],
@@ -34,7 +33,11 @@ window.GAME_DATA = {
       levels: ["21", "22", "23", "24", "25"],
       reward: "chrome",
     },
-    { id: "c6", levels: [], comingSoon: true },
+    {
+      id: "c6",
+      levels: ["26", "27", "28", "29", "30"],
+      reward: "contrast",
+    },
   ],
 
   // Per ogni livello: gli ID degli input che devono essere selezionati
@@ -68,6 +71,12 @@ window.GAME_DATA = {
     "23": { answers: ["rs-cols-fit", "rs-ratio-one"], groups: ["rs-cols", "rs-ratio"] },
     "24": { answers: ["rs-mq-max", "rs-cq-container"], groups: ["rs-mq", "rs-cq"] },
     "25": { answers: ["rs-vp-device", "rs-tap-44"], groups: ["rs-vp", "rs-tap"] },
+    // Capitolo 6 · Accessibilità
+    "26": { answers: ["ax-name-label", "ax-icon-hidden"], groups: ["ax-name", "ax-icon"] },
+    "27": { answers: ["ax-color-dark", "ax-ratio-45"], groups: ["ax-color", "ax-ratio"] },
+    "28": { answers: ["ax-focus-visible", "ax-el-button"], groups: ["ax-focus", "ax-el"] },
+    "29": { answers: ["ax-label-for", "ax-err-describe"], groups: ["ax-label", "ax-err"] },
+    "30": { answers: ["ax-alt-desc", "ax-head-order"], groups: ["ax-alt", "ax-head"] },
   },
 
   // Skin del bottone. price: costo in monete; reward: si sblocca solo completando quel capitolo.
@@ -82,5 +91,6 @@ window.GAME_DATA = {
     { id: "jelly", reward: "c3" },
     { id: "prism", reward: "c4" },
     { id: "chrome", reward: "c5" },
+    { id: "contrast", reward: "c6" },
   ],
 };

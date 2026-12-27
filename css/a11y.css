@@ -1,0 +1,240 @@
+/* Capitolo 6 · Accessibilità. Ogni scena ha un pannello che mostra cosa legge un lettore
+   di schermo; la frase cambia con le risposte (regole generate in css/a11y-variants.css). */
+
+/* ---------- Scene e palette ---------- */
+.game[data-scene="26"] [data-level="26"],
+.game[data-scene="27"] [data-level="27"],
+.game[data-scene="28"] [data-level="28"],
+.game[data-scene="29"] [data-level="29"],
+.game[data-scene="30"] [data-level="30"] { display: grid; }
+
+.game[data-scene="26"] { --surface: #eef2f7; --text: #142033; --secondary: #44546b; --accent: #2557d6; --rule: #b9c6d8; }
+.game[data-scene="27"] { --surface: #f7f2ea; --text: #231a10; --secondary: #5a4a38; --accent: #9c2b10; --rule: #d9cbb6; }
+.game[data-scene="28"] { --surface: #1c1f26; --text: #f1f4fa; --secondary: #b8c0cf; --accent: #ffcc33; --rule: #3c4352; }
+.game[data-scene="29"] { --surface: #f0f7f2; --text: #12301f; --secondary: #3d5a48; --accent: #1f7a45; --rule: #b2d1bd; }
+.game[data-scene="30"] { --surface: #fdf6ee; --text: #2a1a12; --secondary: #5d4636; --accent: #b4321d; --rule: #e3cdb6; }
+
+/* ---------- Palco comune ---------- */
+.a11y-stage {
+  display: grid;
+  align-content: center;
+  gap: 1rem;
+  min-height: clamp(15rem, 38vh, 20rem);
+  padding: 1.1rem;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--text) 6%, var(--surface));
+  box-shadow: inset 0 0 0 1px var(--rule);
+  text-align: left;
+}
+
+/* Pannello del lettore di schermo: una "sintesi vocale" scritta. */
+.sr-panel {
+  padding: .75rem .85rem .85rem;
+  border-radius: .7rem;
+  background: #121722;
+  color: #e9eefc;
+  box-shadow: 0 .8rem 1.4rem -1rem #000a, inset 0 0 0 1px #2c3445;
+}
+.sr-head {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  margin: 0 0 .45rem;
+  color: #8fa2c8;
+  font: 750 .66rem/1 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.sr-head .icon { width: .9rem; height: .9rem; }
+/* Le righe si leggono come un'unica frase. */
+.sr-line {
+  display: inline;
+  margin: 0;
+  font: 650 .9rem/1.4 var(--mono);
+}
+.sr-panel::after {
+  content: "";
+  display: inline-block;
+  width: .5rem;
+  height: 1rem;
+  margin-left: .15rem;
+  vertical-align: -.15rem;
+  background: #7fd1ff;
+  animation: caret 1s steps(1) infinite;
+}
+@keyframes caret { 50% { opacity: 0; } }
+
+/* ---------- 6-1 · Il bottone senza nome ---------- */
+.app-bar {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .7rem .8rem;
+  border-radius: .7rem;
+  background: #fff;
+  box-shadow: 0 .6rem 1.2rem -.9rem #14203366, inset 0 0 0 1px #d6dfeb;
+}
+.app-dot { width: .55rem; aspect-ratio: 1; border-radius: 50%; background: #d6dfeb; }
+.app-title { margin-left: .4rem; font-weight: 800; }
+.icon-btn {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  aspect-ratio: 1;
+  margin-left: auto;
+  border-radius: .6rem;
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 .2rem 0 #173a94;
+}
+.tool-icon { width: 1.4rem; height: 1.4rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.icon-scene:has(#ax-icon-none:checked) .tool-icon { display: none; }
+
+/* ---------- 6-2 · Il biglietto sbiadito ---------- */
+.ticket-stage { justify-items: center; }
+.ticket {
+  position: relative;
+  width: min(100%, 18rem);
+  padding: 1.1rem 1.2rem 1rem;
+  border-radius: .6rem;
+  background:
+    radial-gradient(circle at 0 62%, transparent .7rem, #fff .72rem) left / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 62%, transparent .7rem, #fff .72rem) right / 51% 100% no-repeat;
+  color: #b5b5b5;
+  filter: drop-shadow(0 .6rem .9rem #4a321a33);
+}
+.ticket p { margin: 0; color: inherit; }
+.ticket-kicker { font: 800 .65rem/1 var(--mono); letter-spacing: .14em; }
+.ticket-title { margin-top: .35rem !important; font-size: 1.45rem; font-weight: 850; letter-spacing: -.03em; line-height: 1.05; }
+.ticket-small { margin-top: .45rem !important; font-size: .8rem; line-height: 1.35; }
+.ticket-barcode {
+  display: block;
+  height: 1.6rem;
+  margin-top: 1.4rem;
+  border-top: 2px dashed #e6dccd;
+  padding-top: .5rem;
+  background: repeating-linear-gradient(90deg, currentColor 0 2px, transparent 2px 4px, currentColor 4px 5px, transparent 5px 8px) content-box;
+}
+.contrast-badge {
+  margin: 0;
+  padding: .45rem .7rem;
+  border-radius: 2rem;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--rule);
+  font: 750 .78rem/1 var(--mono);
+}
+.contrast-scene:has(#ax-color-dark:checked) .contrast-badge { background: #1f7a45; color: #fff; box-shadow: none; }
+
+/* ---------- 6-3 · Il focus scomparso ---------- */
+.keyboard-stage { justify-items: start; }
+.tab-row { display: flex; flex-wrap: wrap; gap: .7rem; }
+.fake-btn {
+  padding: .65rem 1rem;
+  border-radius: .55rem;
+  background: #2a303c;
+  color: #f1f4fa;
+  font-weight: 750;
+  outline: 3px solid transparent;
+  outline-offset: 3px;
+  animation: tab-cycle 3.6s steps(1) infinite;
+}
+.fake-btn:nth-child(2) { animation-delay: -2.4s; }
+.fake-btn:nth-child(3) { animation-delay: -1.2s; }
+@keyframes tab-cycle {
+  0% { outline-color: var(--ring, transparent); }
+  33.33% { outline-color: transparent; }
+}
+.focus-scene:has(#ax-focus-visible:checked) .tab-row { --ring: var(--accent); }
+.focus-scene:has(#ax-el-button:checked) .fake-btn:nth-child(3) { background: var(--accent); color: #1c1f26; }
+.tab-key {
+  padding: .5rem .9rem .6rem;
+  border-radius: .45rem;
+  background: linear-gradient(#f4f5f8, #d4d8e0);
+  color: #1c1f26;
+  box-shadow: 0 .25rem 0 #8d94a3, 0 .5rem .8rem -.3rem #000a;
+  font: 800 .75rem/1 var(--mono);
+  animation: tab-press 1.2s steps(1) infinite;
+}
+@keyframes tab-press {
+  0% { translate: 0 .2rem; box-shadow: 0 .05rem 0 #8d94a3; }
+  15% { translate: 0 0; box-shadow: 0 .25rem 0 #8d94a3, 0 .5rem .8rem -.3rem #000a; }
+}
+.keyboard-stage .sr-panel { justify-self: stretch; }
+
+/* ---------- 6-4 · Il form muto ---------- */
+.mini-form {
+  display: grid;
+  gap: .35rem;
+  padding: 1rem;
+  border-radius: .7rem;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px #cfe3d6, 0 .6rem 1.2rem -1rem #12301f80;
+}
+.form-title { margin: 0 0 .3rem; font-weight: 850; font-size: 1.1rem; letter-spacing: -.02em; }
+.field-label { display: none; font-weight: 750; font-size: .85rem; }
+.form-scene:has(#ax-label-for:checked) .field-label,
+.form-scene:has(#ax-label-span:checked) .field-label { display: block; }
+.field {
+  position: relative;
+  display: block;
+  padding: .6rem .7rem;
+  border-radius: .45rem;
+  border: 2px solid #d64545;
+  font: 600 .9rem/1.2 var(--mono);
+}
+.field-ph { display: none; }
+.form-scene:has(#ax-label-placeholder:checked) .field-ph { display: block; color: #8a9a90; }
+.form-scene:has(#ax-label-placeholder:checked) .field-value { display: none; }
+.field-error { color: #b42318; font-size: .8rem; font-weight: 700; }
+.form-scene:has(#ax-err-describe:checked) .field-error::before {
+  content: "";
+  display: inline-block;
+  width: .55rem;
+  height: .55rem;
+  margin-right: .35rem;
+  border-radius: 50%;
+  background: #b42318;
+}
+
+/* ---------- 6-5 · La pagina da ascoltare ---------- */
+.mini-page {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: .9rem;
+  padding: .9rem;
+  border-radius: .7rem;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px #ecdcc9, 0 .6rem 1.2rem -1rem #2a1a1280;
+}
+.mini-photo {
+  display: grid;
+  place-items: center;
+  width: 6rem;
+  aspect-ratio: 1;
+  border-radius: .5rem;
+  background: linear-gradient(160deg, #ffe0b8, #f2b27a);
+}
+.mini-photo .big-button { --button-size: 4.6rem; }
+.outline {
+  margin: 0;
+  font: 700 .78rem/1.5 var(--mono);
+  color: var(--secondary);
+}
+.page-scene:has(#ax-head-order:checked) .outline { color: #1f7a45; }
+.page-scene:has(#ax-head-skip:checked) .outline { color: #b42318; }
+
+/* ---------- Skin Alto contrasto (premio del capitolo 6) ---------- */
+[data-skin="contrast"] {
+  --skin-top-light: #fff27a;
+  --skin-top-mid: #ffd600;
+  --skin-top-low: #c79f00;
+  --skin-edge-light: #2b2b2b;
+  --skin-edge-low: #000;
+}
+[data-skin="contrast"] .big-button:not(.blue) .cap { box-shadow: 0 0 0 .07em #000, inset 0 2px 2px #ffffffb3; }
+
+@media (max-width: 38rem) {
+  .mini-page { grid-template-columns: 1fr; justify-items: start; }
+  .sr-line { font-size: .82rem; }
+}
