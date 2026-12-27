@@ -1,0 +1,223 @@
+/* Capitolo 5 · Responsive. Telefono e tablet sono contenitori (container-type), così le
+   unità cqi e le regole sul contenitore funzionano dentro la scena. Le risposte vengono
+   applicate dal vivo all'elemento .flex-demo, a volte come variabili CSS (--fs, --cols…). */
+
+/* ---------- Scene e palette ---------- */
+.game[data-scene="21"] [data-level="21"],
+.game[data-scene="22"] [data-level="22"],
+.game[data-scene="23"] [data-level="23"],
+.game[data-scene="24"] [data-level="24"],
+.game[data-scene="25"] [data-level="25"] { display: grid; }
+
+.game[data-scene="21"] { --surface: #f4efe8; --text: #2a211b; --secondary: #5d5047; --accent: #b93c0b; --rule: #d6c8b8; }
+.game[data-scene="22"] { --surface: #faf7f0; --text: #161412; --secondary: #4a4640; --accent: #b3121b; --rule: #cfc8bb; }
+.game[data-scene="23"] { --surface: #e7f0fb; --text: #12243b; --secondary: #3d5470; --accent: #1a5fd0; --rule: #a9c1df; }
+.game[data-scene="24"] { --surface: #2a1f1a; --text: #fbeee2; --secondary: #d9c3b0; --accent: #ffb347; --rule: #5c463a; }
+.game[data-scene="25"] { --surface: #101820; --text: #eaf6ff; --secondary: #a8bfd0; --accent: #38e1ff; --rule: #2d4456; }
+
+/* ---------- Studio con i dispositivi ---------- */
+.studio {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .9rem;
+  min-height: clamp(15rem, 38vh, 20rem);
+  padding: 1rem;
+  overflow: clip;
+  border-radius: 1rem;
+  background:
+    radial-gradient(circle at 50% 120%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 60%),
+    color-mix(in srgb, var(--text) 6%, var(--surface));
+  box-shadow: inset 0 0 0 1px var(--rule);
+}
+.device {
+  position: relative;
+  flex: none;
+  padding: .35rem;
+  border-radius: 1.1rem;
+  background: linear-gradient(160deg, #3a3d42, #16181b);
+  box-shadow: 0 1px 0 #ffffff26 inset, 0 1rem 1.6rem -1rem #0009;
+}
+.phone { width: 8rem; height: 14rem; }
+.tablet { width: 14rem; height: 11rem; border-radius: .9rem; }
+.notch {
+  position: absolute;
+  z-index: 2;
+  top: .55rem;
+  left: 50%;
+  width: 2rem;
+  height: .42rem;
+  margin-left: -1rem;
+  border-radius: 1rem;
+  background: #16181b;
+}
+.screen {
+  container-type: inline-size;
+  height: 100%;
+  padding: 1rem .45rem .45rem;
+  border-radius: .8rem;
+  background: #fffdf9;
+  color: #1d1a17;
+  text-align: left;
+}
+.tablet .screen { padding-top: .45rem; border-radius: .6rem; }
+.np-line { display: block; height: .32rem; margin-top: .35rem; border-radius: 1rem; background: #d9d3ca; }
+.np-line.short { width: 60%; }
+
+/* ---------- 5-1 · Il poster che sborda ---------- */
+.poster {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: .4rem;
+  width: 13rem;
+  height: 15rem;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: .35rem;
+  background:
+    radial-gradient(circle at 50% 62%, #ffd9a8 0 28%, transparent 29%),
+    linear-gradient(160deg, #ff7a3d, #b93c0b);
+  box-shadow: 0 .5rem 1rem -.4rem #5a1d0480;
+}
+.poster b {
+  padding-inline: .4rem;
+  color: #fff;
+  font: 800 .62rem/1.1 var(--mono);
+  letter-spacing: .08em;
+  text-align: center;
+}
+.poster .big-button { --button-size: 4rem; }
+
+/* ---------- 5-2 · Il titolo che urla ---------- */
+.np-head {
+  margin: 0;
+  font-size: var(--fs, 2.6rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -.03em;
+  overflow-wrap: var(--wrap, normal);
+  white-space: var(--ws, normal);
+  text-overflow: var(--to, clip);
+}
+
+/* ---------- 5-3 · La griglia elastica ---------- */
+.cards {
+  display: grid;
+  grid-template-columns: var(--cols, repeat(4, 4rem));
+  gap: .35rem;
+}
+.card {
+  display: grid;
+  place-items: center;
+  min-height: 1.6rem;
+  aspect-ratio: var(--ratio, auto);
+  height: var(--h, auto);
+  border-radius: .4rem;
+  background: #fff;
+  box-shadow: 0 0 0 1px #c9d6e8, 0 .2rem .4rem -.2rem #12243b40;
+}
+.card .chip { width: 1.25rem; font-size: .5rem; box-shadow: 0 .12rem 0 var(--skin-edge-low, #600404); }
+
+/* ---------- 5-4 · Il menu che non ci sta ---------- */
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  padding: .4rem .45rem;
+  border-radius: .35rem;
+  background: #3b2a22;
+  color: #fbeee2;
+  font: 700 .45rem/1 var(--mono);
+  white-space: nowrap;
+}
+.logo { margin-right: auto; color: #ffb347; letter-spacing: .06em; }
+.nav-links { display: flex; gap: .45rem; }
+.burger { display: none; gap: .12rem; width: .8rem; }
+.burger, .burger::before, .burger::after, .burger i { content: ""; }
+.burger::before, .burger::after, .burger i { display: block; height: .1rem; border-radius: 1rem; background: currentColor; }
+.hero-block {
+  display: block;
+  height: 45%;
+  margin-top: .4rem;
+  border-radius: .35rem;
+  background: radial-gradient(circle at 50% 55%, #f33327 0 18%, #8c2a17 19% 23%, transparent 24%), linear-gradient(#ffcf8a, #e69a4a);
+}
+.menu-scene:has(#rs-mq-max:checked) .phone .nav-links { display: none; }
+.menu-scene:has(#rs-mq-max:checked) .phone .burger { display: grid; }
+.menu-scene:has(#rs-mq-min:checked) .tablet .nav-links { display: none; }
+.menu-scene:has(#rs-mq-min:checked) .tablet .burger { display: grid; }
+
+/* ---------- 5-5 · Il dito grosso ---------- */
+.touch-scene .screen { overflow: hidden; }
+.vp-page {
+  display: grid;
+  justify-items: start;
+  width: 240%;
+  transform: scale(.42);
+  transform-origin: 0 0;
+  transition: transform .5s var(--ease), width .5s var(--ease);
+}
+.touch-scene:has(#rs-vp-device:checked) .vp-page { width: 100%; transform: none; }
+.vp-page .np-line { justify-self: stretch; }
+.vp-title { font-size: .95rem; line-height: 1.1; letter-spacing: -.02em; }
+.tap-target {
+  display: inline-grid;
+  place-items: center;
+  margin-top: .7rem;
+  padding: 0 .6rem;
+  border-radius: .35rem;
+  background: #0f6c80;
+  color: #fff;
+  font: 800 .5rem/1 var(--mono);
+  letter-spacing: .08em;
+}
+.fingertip {
+  position: absolute;
+  right: calc(50% - 7.4rem);
+  bottom: 1.2rem;
+  width: 3.2rem;
+  height: 4.4rem;
+  border-radius: 50% 50% 45% 45% / 40% 40% 60% 60%;
+  background: linear-gradient(170deg, #f2c7a5, #d89a75);
+  box-shadow: inset 0 -.4rem .6rem #b9775399, 0 .6rem 1rem -.4rem #0008;
+  rotate: -28deg;
+  opacity: .92;
+}
+.fingertip::before {
+  content: "";
+  position: absolute;
+  top: .35rem;
+  left: 50%;
+  width: 1.7rem;
+  height: 1.2rem;
+  margin-left: -.85rem;
+  border-radius: 45% 45% 40% 40%;
+  background: #f8dcc8;
+  box-shadow: inset 0 0 0 1px #d6a88a;
+}
+
+/* ---------- Skin Cromo (premio del capitolo 5) ---------- */
+[data-skin="chrome"] {
+  --skin-top-light: #ffffff;
+  --skin-top-mid: #c9d1d9;
+  --skin-top-low: #6b7785;
+  --skin-edge-light: #9aa5b1;
+  --skin-edge-low: #3a434d;
+}
+[data-skin="chrome"] .big-button:not(.blue) .cap { animation: chrome-shine 3.2s ease-in-out infinite; }
+@keyframes chrome-shine {
+  0%, 100% { filter: brightness(1) contrast(1); }
+  50% { filter: brightness(1.2) contrast(1.15); }
+}
+
+@media (max-width: 38rem) {
+  .studio { gap: .4rem; padding: .6rem; }
+  .phone { width: 7rem; height: 12.5rem; }
+  .tablet { width: 12.1rem; height: 9.6rem; }
+  .screen { padding: .9rem .3rem .3rem; }
+  .tablet .screen { padding-top: .3rem; }
+  .cards { gap: .25rem; }
+  .fingertip { right: calc(50% - 6.2rem); }
+}

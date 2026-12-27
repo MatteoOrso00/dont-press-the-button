@@ -29,7 +29,11 @@ window.GAME_DATA = {
       levels: ["16", "17", "18", "19", "20"],
       reward: "prism",
     },
-    { id: "c5", levels: [], comingSoon: true },
+    {
+      id: "c5",
+      levels: ["21", "22", "23", "24", "25"],
+      reward: "chrome",
+    },
     { id: "c6", levels: [], comingSoon: true },
   ],
 
@@ -58,6 +62,12 @@ window.GAME_DATA = {
     "18": { answers: ["rc-ease-out", "rc-loop-inf"], groups: ["rc-ease", "rc-loop"] },
     "19": { answers: ["pd-origin-top", "pd-dir-alt"], groups: ["pd-origin", "pd-dir"] },
     "20": { answers: ["gr-stop-paused", "gr-media-reduce"], groups: ["gr-stop", "gr-media"] },
+    // Capitolo 5 · Responsive
+    "21": { answers: ["rs-width-max", "rs-height-auto"], groups: ["rs-width", "rs-height"] },
+    "22": { answers: ["rs-fs-clamp", "rs-wrap-any"], groups: ["rs-fs", "rs-wrap"] },
+    "23": { answers: ["rs-cols-fit", "rs-ratio-one"], groups: ["rs-cols", "rs-ratio"] },
+    "24": { answers: ["rs-mq-max", "rs-cq-container"], groups: ["rs-mq", "rs-cq"] },
+    "25": { answers: ["rs-vp-device", "rs-tap-44"], groups: ["rs-vp", "rs-tap"] },
   },
 
   // Skin del bottone. price: costo in monete; reward: si sblocca solo completando quel capitolo.
@@ -71,5 +81,6 @@ window.GAME_DATA = {
     { id: "neon", reward: "c2" },
     { id: "jelly", reward: "c3" },
     { id: "prism", reward: "c4" },
+    { id: "chrome", reward: "c5" },
   ],
 };

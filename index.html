@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="css/game.css">
     <link rel="stylesheet" href="css/flexbox.css">
     <link rel="stylesheet" href="css/anim.css">
+    <link rel="stylesheet" href="css/responsive.css">
     <link rel="stylesheet" href="css/motion.css">
   </head>
   <body>
@@ -1058,6 +1059,236 @@ button  { color: green; }
                   <i class="ride-pole"></i>
                 </div>
               </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Livello 21 -->
+        <section class="scene flex-scene rs-scene poster-scene" data-level="21" data-i18n-aria="21.aria">
+          <header class="scene-copy">
+            <p class="eyebrow" data-i18n="21.eyebrow"></p>
+            <h1 data-i18n="21.title"></h1>
+            <p class="lead" data-i18n="21.lead"></p>
+          </header>
+          <div class="challenge-set flex-set">
+            <div class="challenge exercise-panel">
+              <fieldset>
+                <legend data-i18n="21.q1"></legend>
+                <div class="challenge-options">
+                  <label class="control choice"><input type="radio" name="rs-width" id="rs-width-vw" data-prop="width" data-val="100vw"><span><code>width: 100vw</code></span></label>
+                  <label class="control choice"><input type="radio" name="rs-width" id="rs-width-max" data-prop="max-width" data-val="100%"><span><code>max-width: 100%</code></span></label>
+                  <label class="control choice"><input type="radio" name="rs-width" id="rs-width-min" data-prop="min-width" data-val="100%"><span><code>min-width: 100%</code></span></label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend data-i18n="21.q2"></legend>
+                <div class="challenge-options">
+                  <label class="control choice"><input type="radio" name="rs-height" id="rs-height-full" data-prop="height" data-val="100%"><span><code>height: 100%</code></span></label>
+                  <label class="control choice"><input type="radio" name="rs-height" id="rs-height-vh" data-prop="height" data-val="100vh"><span><code>height: 100vh</code></span></label>
+                  <label class="control choice"><input type="radio" name="rs-height" id="rs-height-auto" data-prop="height" data-val="auto"><span><code>height: auto</code></span></label>
+                </div>
+              </fieldset>
+              <div class="challenge-feedback" role="status">
+                <p class="ready" data-i18n="21.ready"></p>
+                <p class="retry" data-i18n="21.retry"></p>
+                <p class="solved"><span data-i18n="21.solved"></span> <span class="exit-instruction" data-i18n="ui.exitNext"></span></p>
+              </div>
+              <div class="exit-console">
+                <label class="control big-button exit-button">
+                  <input type="radio" class="advance" name="capitulo" value="next">
+                  <span class="sr-only" data-i18n="ui.pressExit"></span>
+                  <span class="button-model" aria-hidden="true"><i class="plinth"></i><i class="barrel"></i><i class="cap"></i></span>
+                  <span class="exit-status exit-locked" data-i18n="ui.locked"></span>
+                  <span class="exit-status exit-open" aria-hidden="true" data-i18n="ui.open"></span>
+                </label>
+              </div>
+            </div>
+            <div class="flex-stage rs-stage" aria-hidden="true">
+              <div class="studio"><div class="device phone "><i class="notch"></i><div class="screen"><div class="flex-demo poster"><b data-i18n="21.poster"></b><span class="big-button"><span class="button-model"><i class="plinth"></i><i class="barrel"></i><i class="cap"><i class="face"><b></b><b></b><em></em></i></i></span></span></div></div></div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Livello 22 -->
+        <section class="scene flex-scene rs-scene headline-scene" data-level="22" data-i18n-aria="22.aria">
+          <header class="scene-copy">
+            <p class="eyebrow" data-i18n="22.eyebrow"></p>
+            <h1 data-i18n="22.title"></h1>
+            <p class="lead" data-i18n="22.lead"></p>
+          </header>
+          <div class="challenge-set flex-set">
+            <div class="challenge exercise-panel">
+              <fieldset>
+                <legend data-i18n="22.q1"></legend>
+                <div class="challenge-options">
+                  <label class="control choice"><input type="radio" name="rs-fs" id="rs-fs-px" data-prop="--fs" data-val="40px"><span><code>font-size: 40px</code></span></label>
+                  <label class="control choice"><input type="radio" name="rs-fs" id="rs-fs-clamp" data-prop="--fs" data-val="clamp(1rem, 9cqi, 2.2rem)"><span><code>font-size: clamp(1rem, 9cqi, 2.2rem)</code></span></label>
+                  <label class="control choice"><input type="radio" name="rs-fs" id="rs-fs-vw" data-prop="--fs" data-val="9vw"><span><code>font-size: 9vw</code></span></label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend data-i18n="22.q2"></legend>
+                <div class="challenge-options">
+                  <label class="control choice"><input type="radio" name="rs-wrap" id="rs-wrap-any" data-prop="--wrap" data-val="anywhere"><span><code>overflow-wrap: anywhere</code></span></label>
+                  <label class="control choice"><input type="radio" name="rs-wrap" id="rs-wrap-nowrap" data-prop="--ws" data-val="nowrap"><span><code>white-space: nowrap</code></span></label>
+                  <label class="control choice"><input type="radio" name="rs-wrap" id="rs-wrap-ellipsis" data-prop="--to" data-val="ellipsis"><span><code>text-overflow: ellipsis</code></span></label>
+                </div>
+              </fieldset>
+              <div class="challenge-feedback" role="status">
+                <p class="ready" data-i18n="22.ready"></p>
+                <p class="retry" data-i18n="22.retry"></p>
+                <p class="solved"><span data-i18n="22.solved"></span> <span class="exit-instruction" data-i18n="ui.exitNext"></span></p>
+              </div>
+              <div class="exit-console">
+                <label class="control big-button exit-button">
+                  <input type="radio" class="advance" name="capitulo" value="next">
+                  <span class="sr-only" data-i18n="ui.pressExit"></span>
+                  <span class="button-model" aria-hidden="true"><i class="plinth"></i><i class="barrel"></i><i class="cap"></i></span>
+                  <span class="exit-status exit-locked" data-i18n="ui.locked"></span>
+                  <span class="exit-status exit-open" aria-hidden="true" data-i18n="ui.open"></span>
+                </label>
+              </div>
+            </div>
+            <div class="flex-stage rs-stage" aria-hidden="true">
+              <div class="flex-demo studio frames"><div class="device phone "><i class="notch"></i><div class="screen"><p class="np-head" data-i18n="22.headline"></p><i class="np-line"></i><i class="np-line"></i></div></div><div class="device tablet "><div class="screen"><p class="np-head" data-i18n="22.headline"></p><i class="np-line"></i><i class="np-line"></i><i class="np-line short"></i></div></div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Livello 23 -->
+        <section class="scene flex-scene rs-scene grid-scene" data-level="23" data-i18n-aria="23.aria">
+          <header class="scene-copy">
+            <p class="eyebrow" data-i18n="23.eyebrow"></p>
+            <h1 data-i18n="23.title"></h1>
+            <p class="lead" data-i18n="23.lead"></p>
+          </header>
+          <div class="challenge-set flex-set">
+            <div class="challenge exercise-panel">
+              <fieldset>
+                <legend data-i18n="23.q1"></legend>
+                <div class="challenge-options">
+                  <label class="control choice"><input type="radio" name="rs-cols" id="rs-cols-fixed" data-prop="--cols" data-val="repeat(4, 4rem)"><span><code>repeat(4, 4rem)</code></span></label>
+                  <label class="control choice"><input type="radio" name="rs-cols" id="rs-cols-bad" data-prop="--cols" data-val="repeat(auto-fit, 1fr)"><span><code>repeat(auto-fit, 1fr)</code></span></label>
+                  <label class="control choice"><input type="radio" name="rs-cols" id="rs-cols-fit" data-prop="--cols" data-val="repeat(auto-fit, minmax(2.5rem, 1fr))"><span><code>repeat(auto-fit, minmax(2.5rem, 1fr))</code></span></label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend data-i18n="23.q2"></legend>
+                <div class="challenge-options">
+                  <label class="control choice"><input type="radio" name="rs-ratio" id="rs-ratio-one" data-prop="--ratio" data-val="1"><span><code>aspect-ratio: 1</code></span></label>
+                  <label class="control choice"><input type="radio" name="rs-ratio" id="rs-ratio-h" data-prop="--h" data-val="100%"><span><code>height: 100%</code></span></label>
+                  <label class="control choice"><input type="radio" name="rs-ratio" id="rs-ratio-zero" data-prop="--ratio" data-val="0"><span><code>aspect-ratio: 0</code></span></label>
+                </div>
+              </fieldset>
+              <div class="challenge-feedback" role="status">
+                <p class="ready" data-i18n="23.ready"></p>
+                <p class="retry" data-i18n="23.retry"></p>
+                <p class="solved"><span data-i18n="23.solved"></span> <span class="exit-instruction" data-i18n="ui.exitNext"></span></p>
+              </div>
+              <div class="exit-console">
+                <label class="control big-button exit-button">
+                  <input type="radio" class="advance" name="capitulo" value="next">
+                  <span class="sr-only" data-i18n="ui.pressExit"></span>
+                  <span class="button-model" aria-hidden="true"><i class="plinth"></i><i class="barrel"></i><i class="cap"></i></span>
+                  <span class="exit-status exit-locked" data-i18n="ui.locked"></span>
+                  <span class="exit-status exit-open" aria-hidden="true" data-i18n="ui.open"></span>
+                </label>
+              </div>
+            </div>
+            <div class="flex-stage rs-stage" aria-hidden="true">
+              <div class="flex-demo studio frames"><div class="device phone "><i class="notch"></i><div class="screen"><div class="cards"><i class="card"><i class="chip">1</i></i><i class="card"><i class="chip">2</i></i><i class="card"><i class="chip">3</i></i><i class="card"><i class="chip">4</i></i><i class="card"><i class="chip">5</i></i><i class="card"><i class="chip">6</i></i></div></div></div><div class="device tablet "><div class="screen"><div class="cards"><i class="card"><i class="chip">1</i></i><i class="card"><i class="chip">2</i></i><i class="card"><i class="chip">3</i></i><i class="card"><i class="chip">4</i></i><i class="card"><i class="chip">5</i></i><i class="card"><i class="chip">6</i></i></div></div></div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Livello 24 -->
+        <section class="scene flex-scene rs-scene menu-scene" data-level="24" data-i18n-aria="24.aria">
+          <header class="scene-copy">
+            <p class="eyebrow" data-i18n="24.eyebrow"></p>
+            <h1 data-i18n="24.title"></h1>
+            <p class="lead" data-i18n="24.lead"></p>
+          </header>
+          <div class="challenge-set flex-set">
+            <div class="challenge exercise-panel">
+              <fieldset>
+                <legend data-i18n="24.q1"></legend>
+                <div class="challenge-options">
+                  <label class="control choice"><input type="radio" name="rs-mq" id="rs-mq-min"><span><code>@media (min-width: 600px)</code></span></label>
+                  <label class="control choice"><input type="radio" name="rs-mq" id="rs-mq-max"><span><code>@media (max-width: 600px)</code></span></label>
+                  <label class="control choice"><input type="radio" name="rs-mq" id="rs-mq-screen"><span><code>@media screen-600</code></span></label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend data-i18n="24.q2"></legend>
+                <div class="challenge-options">
+                  <label class="control choice"><input type="radio" name="rs-cq" id="rs-cq-media"><span><code>@media (container: 30rem)</code></span></label>
+                  <label class="control choice"><input type="radio" name="rs-cq" id="rs-cq-parent"><span><code>@parent (max-width: 30rem)</code></span></label>
+                  <label class="control choice"><input type="radio" name="rs-cq" id="rs-cq-container"><span><code>@container (max-width: 30rem)</code></span></label>
+                </div>
+              </fieldset>
+              <div class="challenge-feedback" role="status">
+                <p class="ready" data-i18n="24.ready"></p>
+                <p class="retry" data-i18n="24.retry"></p>
+                <p class="solved"><span data-i18n="24.solved"></span> <span class="exit-instruction" data-i18n="ui.exitNext"></span></p>
+              </div>
+              <div class="exit-console">
+                <label class="control big-button exit-button">
+                  <input type="radio" class="advance" name="capitulo" value="next">
+                  <span class="sr-only" data-i18n="ui.pressExit"></span>
+                  <span class="button-model" aria-hidden="true"><i class="plinth"></i><i class="barrel"></i><i class="cap"></i></span>
+                  <span class="exit-status exit-locked" data-i18n="ui.locked"></span>
+                  <span class="exit-status exit-open" aria-hidden="true" data-i18n="ui.open"></span>
+                </label>
+              </div>
+            </div>
+            <div class="flex-stage rs-stage" aria-hidden="true">
+              <div class="studio frames"><div class="device phone "><i class="notch"></i><div class="screen"><nav class="site-nav"><b class="logo">CAFÉ</b><span class="nav-links"><span data-i18n="24.l1"></span><span data-i18n="24.l2"></span><span data-i18n="24.l3"></span><span data-i18n="24.l4"></span><span data-i18n="24.l5"></span></span><i class="burger"><i></i></i></nav><i class="hero-block"></i></div></div><div class="device tablet "><div class="screen"><nav class="site-nav"><b class="logo">CAFÉ</b><span class="nav-links"><span data-i18n="24.l1"></span><span data-i18n="24.l2"></span><span data-i18n="24.l3"></span><span data-i18n="24.l4"></span><span data-i18n="24.l5"></span></span><i class="burger"><i></i></i></nav><i class="hero-block"></i></div></div></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Livello 25 -->
+        <section class="scene flex-scene rs-scene touch-scene" data-level="25" data-i18n-aria="25.aria">
+          <header class="scene-copy">
+            <p class="eyebrow" data-i18n="25.eyebrow"></p>
+            <h1 data-i18n="25.title"></h1>
+            <p class="lead" data-i18n="25.lead"></p>
+          </header>
+          <div class="challenge-set flex-set">
+            <div class="challenge exercise-panel">
+              <fieldset>
+                <legend data-i18n="25.q1"></legend>
+                <div class="challenge-options">
+                  <label class="control choice"><input type="radio" name="rs-vp" id="rs-vp-device"><span><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code></span></label>
+                  <label class="control choice"><input type="radio" name="rs-vp" id="rs-vp-mobile"><span><code>&lt;meta name="mobile" content="yes"&gt;</code></span></label>
+                  <label class="control choice"><input type="radio" name="rs-vp" id="rs-vp-attr"><span><code>&lt;meta viewport="responsive"&gt;</code></span></label>
+                </div>
+              </fieldset>
+              <fieldset>
+                <legend data-i18n="25.q2"></legend>
+                <div class="challenge-options">
+                  <label class="control choice"><input type="radio" name="rs-tap" id="rs-tap-12" data-prop="min-height" data-val="12px"><span><code>min-height: 12px</code></span></label>
+                  <label class="control choice"><input type="radio" name="rs-tap" id="rs-tap-pct" data-prop="height" data-val="44%"><span><code>height: 44%</code></span></label>
+                  <label class="control choice"><input type="radio" name="rs-tap" id="rs-tap-44" data-prop="min-height" data-val="44px"><span><code>min-height: 44px</code></span></label>
+                </div>
+              </fieldset>
+              <div class="challenge-feedback" role="status">
+                <p class="ready" data-i18n="25.ready"></p>
+                <p class="retry" data-i18n="25.retry"></p>
+                <p class="solved"><span data-i18n="25.solved"></span> <span class="exit-instruction" data-i18n="ui.exitNext"></span></p>
+              </div>
+              <div class="exit-console">
+                <label class="control big-button exit-button">
+                  <input type="radio" class="advance" name="capitulo" value="next">
+                  <span class="sr-only" data-i18n="ui.pressExit"></span>
+                  <span class="button-model" aria-hidden="true"><i class="plinth"></i><i class="barrel"></i><i class="cap"></i></span>
+                  <span class="exit-status exit-locked" data-i18n="ui.locked"></span>
+                  <span class="exit-status exit-open" aria-hidden="true" data-i18n="ui.open"></span>
+                </label>
+              </div>
+            </div>
+            <div class="flex-stage rs-stage" aria-hidden="true">
+              <div class="studio"><div class="device phone "><i class="notch"></i><div class="screen"><div class="vp-page"><b class="vp-title" data-i18n="25.page"></b><i class="np-line"></i><i class="np-line"></i><i class="np-line short"></i><span class="flex-demo tap-target" data-i18n="15.exitKey"></span></div></div></div><i class="fingertip"></i></div>
             </div>
           </div>
         </section>
